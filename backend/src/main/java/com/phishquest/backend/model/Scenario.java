@@ -1,5 +1,7 @@
 package com.phishquest.backend.model;
 
+import java.util.ArrayList;
+import java.util.List;
 import jakarta.persistence.*;
 
 @Entity
@@ -42,4 +44,17 @@ public class Scenario {
     public void setPhishing(boolean phishing) { this.phishing = phishing; }
     public String getExplanation() { return explanation; }
     public void setExplanation(String explanation) { this.explanation = explanation; }
+
+        @OneToMany(mappedBy = "scenario", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<RedFlag> redFlags = new ArrayList<>();
+
+    public List<RedFlag> getRedFlags() { return redFlags; }
+
+    public void addRedFlag(String label, String explanation) {
+        RedFlag f = new RedFlag();
+        f.setLabel(label);
+        f.setExplanation(explanation);
+        f.setScenario(this);
+        redFlags.add(f);
+    }
 }
