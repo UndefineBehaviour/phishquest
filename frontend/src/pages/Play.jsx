@@ -20,8 +20,16 @@ export default function Play({ user, onLogout }) {
       .catch((e) => setError(e.message));
   };
 
-  useEffect(() => {
+    useEffect(() => {
     loadScenario();
+    fetch("/api/stats/me")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((s) => {
+        if (s) {
+          setScore(s.points);
+          setAnswered(s.answered);
+        }
+      });
   }, []);
 
   const submit = (phishing) => {

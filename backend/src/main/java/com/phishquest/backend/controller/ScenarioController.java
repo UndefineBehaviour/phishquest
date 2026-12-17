@@ -3,6 +3,7 @@ package com.phishquest.backend.controller;
 import com.phishquest.backend.dto.*;
 import com.phishquest.backend.service.ScenarioService;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -23,9 +24,14 @@ public class ScenarioController {
     }
 
     @PostMapping("/answers")
-    public ResponseEntity<AnswerResult> answer(@RequestBody AnswerRequest req) {
-        return service.evaluate(req)
+    public ResponseEntity<AnswerResult> answer(@RequestBody AnswerRequest req, Authentication auth) {
+        return service.evaluate(req, auth.getName())
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
+    }
+
+    @GetMapping("/stats/me")
+    public StatsDto myStats(Authentication auth) {
+        return service.stats(auth.getName());
     }
 }
