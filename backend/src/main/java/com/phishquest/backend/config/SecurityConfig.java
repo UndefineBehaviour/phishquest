@@ -24,8 +24,7 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/auth/register", "/api/auth/login").permitAll()
-                // TEMPORARY: open so the current screen keeps working; locked in part 2
-                .requestMatchers("/api/scenarios/**", "/api/answers").permitAll()
+                
                 .requestMatchers("/api/instructor/**").hasRole("INSTRUCTOR")
                 .anyRequest().authenticated())
             .formLogin(form -> form
