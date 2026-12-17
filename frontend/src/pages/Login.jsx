@@ -27,22 +27,24 @@ export default function Login({ onLogin }) {
   };
 
   return (
-    <div style={{ maxWidth: 360, margin: "3rem auto", fontFamily: "sans-serif", textAlign: "left" }}>
-      <h1>PhishQuest</h1>
-      <h3>Log in</h3>
+    <main className="auth">
+      <h1 className="brand">PhishQuest</h1>
+      <h2>Log in</h2>
       <form onSubmit={handleSubmit}>
-        <p>
-          <input placeholder="Username" value={username}
-                 onChange={(e) => setUsername(e.target.value)} style={{ width: "100%" }} />
-        </p>
-        <p>
-          <input type="password" placeholder="Password" value={password}
-                 onChange={(e) => setPassword(e.target.value)} style={{ width: "100%" }} />
-        </p>
-        <button type="submit">Log in</button>
+        <div className="field">
+          <label htmlFor="username">Username</label>
+          <input id="username" autoComplete="username" value={username}
+                 onChange={(e) => setUsername(e.target.value)} />
+        </div>
+        <div className="field">
+          <label htmlFor="password">Password</label>
+          <input id="password" type="password" autoComplete="current-password" value={password}
+                 onChange={(e) => setPassword(e.target.value)} />
+        </div>
+        <button className="btn" type="submit">Log in</button>
       </form>
-      {error && <p style={{ color: "crimson" }}>{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
       <p>New here? <Link to="/register">Create an account</Link></p>
-    </div>
+    </main>
   );
 }

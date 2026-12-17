@@ -30,6 +30,15 @@ public class Scenario {
     @Column(columnDefinition = "TEXT")
     private String explanation;
 
+    @Column(length = 120)
+    private String sender;
+
+    @Column(length = 200)
+    private String subject;
+
+    @Column(length = 300)
+    private String url;
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public String getType() { return type; }
@@ -44,6 +53,12 @@ public class Scenario {
     public void setPhishing(boolean phishing) { this.phishing = phishing; }
     public String getExplanation() { return explanation; }
     public void setExplanation(String explanation) { this.explanation = explanation; }
+    public String getSender() { return sender; }
+    public void setSender(String sender) { this.sender = sender; }
+    public String getSubject() { return subject; }
+    public void setSubject(String subject) { this.subject = subject; }
+    public String getUrl() { return url; }
+    public void setUrl(String url) { this.url = url; }
 
         @OneToMany(mappedBy = "scenario", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<RedFlag> redFlags = new ArrayList<>();

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import ScenarioView from "../components/ScenarioView";
 
 export default function Play({ user, onLogout }) {
   const [scenario, setScenario] = useState(null);
@@ -20,7 +21,7 @@ export default function Play({ user, onLogout }) {
       .catch((e) => setError(e.message));
   };
 
-    useEffect(() => {
+  useEffect(() => {
     loadScenario();
     fetch("/api/stats/me")
       .then((res) => (res.ok ? res.json() : null))
@@ -56,50 +57,56 @@ export default function Play({ user, onLogout }) {
   };
 
   return (
-    <div style={{ maxWidth: 600, margin: "2rem auto", fontFamily: "sans-serif", textAlign: "left" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <h1>PhishQuest</h1>
-        <div>
-          {user.username} ({user.role}){" "}
-          <button onClick={logout}>Log out</button>
+    <>
+      <header className="topbar">
+        <h1 className="brand">PhishQuest</h1>
+        <div className="who">
+          <span>{user.username}, {user.role === "INSTRUCTOR" ? "instructor" : "player"}</span>
+          <button className="btn btn-quiet" onClick={logout}>Log out</button>
         </div>
-      </div>
-      <p>Score: {score} | Answered: {answered}</p>
+      </header>
 
-      {error && <p style={{ color: "crimson" }}>{error}</p>}
+      <p className="stats">
+        <span>Score <strong>{score}</strong></span>
+        <span>Answered <strong>{answered}</strong></span>
+      </p>
+
+      {error && <p className="error" role="alert">{error}</p>}
       {!scenario && !error && <p>Loading...</p>}
 
       {scenario && (
         <>
-          <h3>{scenario.type} · Level {scenario.difficulty} · {scenario.title}</h3>
-          <pre style={{ whiteSpace: "pre-wrap", background: "#f4f4f4", color: "#222", padding: "1rem" }}>
-            {scenario.content}
-          </pre>
+          <ScenarioView scenario={scenario} />
 
           {!result ? (
-            <>
-              <button onClick={() => submit(true)}>Phishing</button>{" "}
-              <button onClick={() => submit(false)}>Safe</button>
-            </>
+            <div className="actions">
+              <button className="btn" onClick={() => submit(true)}>Phishing</button>
+              <button className="btn" onClick={() => submit(false)}>Safe</button>
+            </div>
           ) : (
-            <>
+            <section className="result">
+              <p className={`verdict ${result.correct ? "correct" : "wrong"}`} role="status">
+                {result.correct ? `Correct, +${result.points} points` : "Not quite"}
+              </p>
               <p>
-                <strong>{result.correct ? `Correct! +${result.points}` : "Not quite."}</strong>{" "}
-                This was {result.phishing ? "a phishing attempt." : "a safe message."}
+                This was {result.phishing ? "a phishing attempt" : "a safe message"}: {scenario.title}.
               </p>
               <p>{result.explanation}</p>
               {result.redFlags.length > 0 && (
-                <ul>
-                  {result.redFlags.map((f) => (
-                    <li key={f.label}><strong>{f.label}:</strong> {f.explanation}</li>
-                  ))}
-                </ul>
+                <>
+                  <h3>Red flags</h3>
+                  <ul className="flags">
+                    {result.redFlags.map((f) => (
+                      <li key={f.label}><strong>{f.label}:</strong> {f.explanation}</li>
+                    ))}
+                  </ul>
+                </>
               )}
-              <button onClick={loadScenario}>Next scenario</button>
-            </>
+              <button className="btn" onClick={loadScenario} autoFocus>Next scenario</button>
+            </section>
           )}
         </>
       )}
-    </div>
+    </>
   );
 }

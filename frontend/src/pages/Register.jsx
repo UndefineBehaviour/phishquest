@@ -28,26 +28,28 @@ export default function Register() {
   };
 
   return (
-    <div style={{ maxWidth: 360, margin: "3rem auto", fontFamily: "sans-serif", textAlign: "left" }}>
-      <h1>PhishQuest</h1>
-      <h3>Create an account</h3>
+    <main className="auth">
+      <h1 className="brand">PhishQuest</h1>
+      <h2>Create an account</h2>
       {done ? (
         <p>Account created. <Link to="/login">Log in now</Link></p>
       ) : (
         <form onSubmit={handleSubmit}>
-          <p>
-            <input placeholder="Username (3-30 letters, digits, _)" value={username}
-                   onChange={(e) => setUsername(e.target.value)} style={{ width: "100%" }} />
-          </p>
-          <p>
-            <input type="password" placeholder="Password (min 8 characters)" value={password}
-                   onChange={(e) => setPassword(e.target.value)} style={{ width: "100%" }} />
-          </p>
-          <button type="submit">Register</button>
+          <div className="field">
+            <label htmlFor="username">Username (3 to 30 letters, digits or underscores)</label>
+            <input id="username" autoComplete="username" value={username}
+                   onChange={(e) => setUsername(e.target.value)} />
+          </div>
+          <div className="field">
+            <label htmlFor="password">Password (at least 8 characters)</label>
+            <input id="password" type="password" autoComplete="new-password" value={password}
+                   onChange={(e) => setPassword(e.target.value)} />
+          </div>
+          <button className="btn" type="submit">Register</button>
         </form>
       )}
-      {error && <p style={{ color: "crimson" }}>{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
       <p>Already registered? <Link to="/login">Log in</Link></p>
-    </div>
+    </main>
   );
 }
