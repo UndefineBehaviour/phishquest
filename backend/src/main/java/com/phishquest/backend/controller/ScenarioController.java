@@ -16,9 +16,9 @@ public class ScenarioController {
         this.service = service;
     }
 
-    @GetMapping("/scenarios/random")
-    public ResponseEntity<ScenarioDto> random() {
-        return service.randomScenario()
+    @GetMapping("/scenarios/next")
+    public ResponseEntity<ScenarioDto> next(Authentication auth) {
+        return service.nextScenario(auth.getName())
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }

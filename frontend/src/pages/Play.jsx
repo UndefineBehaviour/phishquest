@@ -6,12 +6,14 @@ export default function Play({ user, onLogout }) {
   const [result, setResult] = useState(null);
   const [score, setScore] = useState(0);
   const [answered, setAnswered] = useState(0);
+  const [level, setLevel] = useState(1);
+  const [levelNote, setLevelNote] = useState("");
   const [error, setError] = useState("");
 
   const loadScenario = () => {
     setResult(null);
     setError("");
-    fetch("/api/scenarios/random")
+    fetch("/api/scenarios/next")
       .then((res) => {
         if (res.status === 401) { onLogout(); throw new Error("Session expired"); }
         if (!res.ok) throw new Error("No scenario available");
@@ -29,6 +31,7 @@ export default function Play({ user, onLogout }) {
         if (s) {
           setScore(s.points);
           setAnswered(s.answered);
+          setLevel(s.level);
         }
       });
   }, []);
@@ -48,6 +51,10 @@ export default function Play({ user, onLogout }) {
         setResult(r);
         setScore((s) => s + r.points);
         setAnswered((n) => n + 1);
+        if (r.level > level) setLevelNote(`You moved up to level ${r.level}.`);
+        else if (r.level < level) setLevelNote(`Back to level ${r.level} for more practice.`);
+        else setLevelNote("");
+        setLevel(r.level);
       })
       .catch((e) => setError(e.message));
   };
@@ -67,6 +74,7 @@ export default function Play({ user, onLogout }) {
       </header>
 
       <p className="stats">
+        <span>Level <strong>{level}</strong></span>
         <span>Score <strong>{score}</strong></span>
         <span>Answered <strong>{answered}</strong></span>
       </p>
@@ -102,6 +110,7 @@ export default function Play({ user, onLogout }) {
                   </ul>
                 </>
               )}
+              {levelNote && <p><strong>{levelNote}</strong></p>}
               <button className="btn" onClick={loadScenario} autoFocus>Next scenario</button>
             </section>
           )}

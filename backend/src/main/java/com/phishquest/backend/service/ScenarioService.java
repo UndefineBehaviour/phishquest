@@ -10,12 +10,22 @@ import com.phishquest.backend.repository.UserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Random;
+import java.util.Set;
 
 @Service
 public class ScenarioService {
+
+    // Adaptive rule: look at the last 5 answers since the level last changed.
+    // The window size 5 is also in the repository method name findTop5...
+    private static final int WINDOW = 5;
+    private static final int UP_AT = 4;     // 4 of 5 correct (80%) or more: level up
+    private static final int DOWN_AT = 2;   // 2 of 5 correct (40%) or fewer: level down
+    private static final int MAX_LEVEL = 3;
 
     private final ScenarioRepository repo;
     private final UserRepository users;
@@ -28,10 +38,21 @@ public class ScenarioService {
         this.attempts = attempts;
     }
 
-    public Optional<ScenarioDto> randomScenario() {
-        List<Scenario> all = repo.findAll();
-        if (all.isEmpty()) return Optional.empty();
-        return Optional.of(ScenarioDto.from(all.get(random.nextInt(all.size()))));
+    private static int levelOf(AppUser u) {
+        return Math.max(1, u.getCurrentLevel());
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<ScenarioDto> nextScenario(String username) {
+        AppUser user = users.findByUsername(username).orElseThrow();
+        List<Scenario> atLevel = repo.findByDifficulty(levelOf(user));
+        Set<Long> seen = new HashSet<>(attempts.answeredScenarioIds(username));
+        List<Scenario> unseen = atLevel.stream().filter(s -> !seen.contains(s.getId())).toList();
+
+        // shortcut: if nothing is unseen at this level the player repeats one; fixed by writing more scenarios
+        List<Scenario> pool = !unseen.isEmpty() ? unseen : (!atLevel.isEmpty() ? atLevel : repo.findAll());
+        if (pool.isEmpty()) return Optional.empty();
+        return Optional.of(ScenarioDto.from(pool.get(random.nextInt(pool.size()))));
     }
 
     @Transactional
@@ -42,19 +63,43 @@ public class ScenarioService {
 
             AppUser user = users.findByUsername(username).orElseThrow();
             attempts.save(new Attempt(user, s, correct, points));
+            int level = adjustLevel(user);
 
             List<RedFlagDto> flags = s.getRedFlags().stream()
                     .map(f -> new RedFlagDto(f.getLabel(), f.getExplanation()))
                     .toList();
-            return new AnswerResult(correct, s.isPhishing(), points, s.getExplanation(), flags);
+            return new AnswerResult(correct, s.isPhishing(), points, s.getExplanation(), flags, level);
         });
+    }
+
+    private int adjustLevel(AppUser user) {
+        int level = levelOf(user);
+        LocalDateTime since = user.getLevelChangedAt() != null
+                ? user.getLevelChangedAt()
+                : LocalDateTime.of(2000, 1, 1, 0, 0);
+
+        List<Attempt> recent = attempts.findTop5ByUserAndAnsweredAtAfterOrderByAnsweredAtDesc(user, since);
+        if (recent.size() < WINDOW) return level;
+
+        long right = recent.stream().filter(Attempt::isCorrect).count();
+        int newLevel = level;
+        if (right >= UP_AT && level < MAX_LEVEL) newLevel = level + 1;
+        else if (right <= DOWN_AT && level > 1) newLevel = level - 1;
+
+        if (newLevel != level) {
+            user.setCurrentLevel(newLevel);
+            user.setLevelChangedAt(LocalDateTime.now());
+        }
+        return newLevel;
     }
 
     @Transactional(readOnly = true)
     public StatsDto stats(String username) {
+        int level = users.findByUsername(username).map(ScenarioService::levelOf).orElse(1);
         return new StatsDto(
                 attempts.countByUserUsername(username),
                 attempts.countByUserUsernameAndCorrectTrue(username),
-                attempts.totalPoints(username));
+                attempts.totalPoints(username),
+                level);
     }
 }

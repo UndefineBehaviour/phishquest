@@ -20,6 +20,9 @@ public class AppUser {
     @Column(nullable = false, length = 20)
     private String role;            // PLAYER or INSTRUCTOR
 
+    private int currentLevel = 1;
+    private LocalDateTime levelChangedAt;
+
     private LocalDateTime createdAt = LocalDateTime.now();
 
     protected AppUser() {}
@@ -35,4 +38,8 @@ public class AppUser {
     public String getPasswordHash() { return passwordHash; }
     public String getRole() { return role; }
     public LocalDateTime getCreatedAt() { return createdAt; }
+    public int getCurrentLevel() { return currentLevel; }
+    public void setCurrentLevel(int currentLevel) { this.currentLevel = currentLevel; }
+    public LocalDateTime getLevelChangedAt() { return levelChangedAt; }
+    public void setLevelChangedAt(LocalDateTime levelChangedAt) { this.levelChangedAt = levelChangedAt; }
 }
