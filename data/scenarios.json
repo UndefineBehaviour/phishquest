@@ -1,0 +1,344 @@
+[
+  {
+    "type": "EMAIL",
+    "difficulty": 1,
+    "title": "Lucky draw voucher",
+    "sender": "lucky-draw@shopmart-rewards.example",
+    "subject": "You won a Rs 50,000 voucher!",
+    "url": null,
+    "content": "Congratulations! You were picked in our anniversary lucky draw. Reply with your full name, bank account number and date of birth to claim your voucher within 48 hours.",
+    "phishing": true,
+    "explanation": "This is a prize scam that collects personal and bank details.",
+    "redFlags": [
+      {
+        "label": "Prize you never entered",
+        "explanation": "You cannot win a draw you did not enter."
+      },
+      {
+        "label": "Asks for bank details",
+        "explanation": "A voucher never needs your bank account number."
+      },
+      {
+        "label": "Deadline pressure",
+        "explanation": "The 48-hour limit is meant to stop you from checking."
+      }
+    ]
+  },
+  {
+    "type": "EMAIL",
+    "difficulty": 2,
+    "title": "Overdue invoice attachment",
+    "sender": "billing@cloudstore-invoices.example",
+    "subject": "Invoice 20871 overdue - open attachment",
+    "url": null,
+    "content": "Dear user, your invoice is overdue. Open the attached file Invoice_20871.html and sign in to view the amount due.",
+    "phishing": true,
+    "explanation": "This is a phishing email that uses a fake invoice to open a fake sign-in page.",
+    "redFlags": [
+      {
+        "label": "Unexpected invoice",
+        "explanation": "You are asked to pay or check something you never ordered."
+      },
+      {
+        "label": "HTML attachment",
+        "explanation": "Invoices are normally PDFs. An HTML file can open a fake sign-in page."
+      },
+      {
+        "label": "Generic greeting",
+        "explanation": "'Dear user' shows the sender does not know who you are."
+      }
+    ]
+  },
+  {
+    "type": "EMAIL",
+    "difficulty": 2,
+    "title": "Order shipped notice",
+    "sender": "orders@shopmart.example",
+    "subject": "Your order has shipped",
+    "url": null,
+    "content": "Your order #48213 has shipped. Track it in the ShopMart app under My Orders. We will never ask for payment details by email.",
+    "phishing": false,
+    "explanation": "Safe: no link, it points you to the official app where you can check the order yourself, and it asks for nothing.",
+    "redFlags": []
+  },
+  {
+    "type": "EMAIL",
+    "difficulty": 3,
+    "title": "Request for gift cards",
+    "sender": "director@northfield-college.example",
+    "subject": "Quick favour, are you at your desk?",
+    "url": null,
+    "content": "I am in a meeting and cannot take calls. Please buy 5 gift cards of Rs 2,000 each and send me the codes here. Keep this confidential and I will reimburse you today.",
+    "phishing": true,
+    "explanation": "This is a boss-impersonation (CEO fraud) email.",
+    "redFlags": [
+      {
+        "label": "Request for gift card codes",
+        "explanation": "Gift card codes cannot be traced or reversed, which is why scammers ask for them."
+      },
+      {
+        "label": "Secrecy and urgency",
+        "explanation": "Being told to keep it confidential stops you from checking with anyone."
+      },
+      {
+        "label": "Slightly different sender domain",
+        "explanation": "The real domain is northfieldcollege.example. This one has a hyphen."
+      }
+    ]
+  },
+  {
+    "type": "SMS",
+    "difficulty": 1,
+    "title": "Electricity disconnection threat",
+    "sender": "+91 97XXX XX456",
+    "subject": null,
+    "url": null,
+    "content": "CityPower: Your electricity will be disconnected tonight at 9:30 PM due to an unpaid bill. Call 98XXX XX456 immediately to update.",
+    "phishing": true,
+    "explanation": "This is a smishing message that pushes you to call a scammer.",
+    "redFlags": [
+      {
+        "label": "Threat of disconnection tonight",
+        "explanation": "A tight deadline is meant to make you panic."
+      },
+      {
+        "label": "Call a personal number",
+        "explanation": "Utilities direct you to their official app or helpline, not a mobile number."
+      },
+      {
+        "label": "Ordinary mobile number",
+        "explanation": "Companies send alerts from registered sender IDs, not personal numbers."
+      }
+    ]
+  },
+  {
+    "type": "SMS",
+    "difficulty": 2,
+    "title": "Mistaken UPI transfer",
+    "sender": "+91 90XXX XX321",
+    "subject": null,
+    "url": null,
+    "content": "Hi, I sent Rs 5,000 to your UPI by mistake. Please send it back to this UPI ID: refund.desk@upi-example. Thanks.",
+    "phishing": true,
+    "explanation": "This is a wrong-transfer scam.",
+    "redFlags": [
+      {
+        "label": "Claim of a mistaken transfer",
+        "explanation": "Check your bank balance. If no money arrived, there is nothing to return."
+      },
+      {
+        "label": "Money to a different UPI ID",
+        "explanation": "A genuine mistaken transfer is reversed through the bank, not by paying a new ID."
+      },
+      {
+        "label": "Unknown number",
+        "explanation": "The message comes from a stranger."
+      }
+    ]
+  },
+  {
+    "type": "SMS",
+    "difficulty": 2,
+    "title": "Delivery OTP",
+    "sender": "VM-FSTPST",
+    "subject": null,
+    "url": null,
+    "content": "FastPost: Your delivery OTP is 5521. Give it to the delivery agent in person when you receive your parcel. Do not share it by call or message.",
+    "phishing": false,
+    "explanation": "Safe: it is expected only if you are waiting for a parcel, it comes from a sender ID, has no link, and warns you not to share the code remotely.",
+    "redFlags": []
+  },
+  {
+    "type": "SMS",
+    "difficulty": 3,
+    "title": "Debit alert",
+    "sender": "VK-SAFETR",
+    "subject": null,
+    "url": null,
+    "content": "SafeTrust: Rs 2,300 debited from A/c XX4821 at ShopMart on 18-Dec. Not you? Call the number on the back of your card.",
+    "phishing": false,
+    "explanation": "Safe: it only informs you, has no link, and tells you to use the number printed on your card.",
+    "redFlags": []
+  },
+  {
+    "type": "LOGIN_PAGE",
+    "difficulty": 1,
+    "title": "Free streaming sign-in",
+    "sender": null,
+    "subject": null,
+    "url": "http://streambox-free-login.example/watch",
+    "content": "Sign in to StreamBox\nEmail\nPassword\nCard number",
+    "phishing": true,
+    "explanation": "This is a fake sign-in page that collects card details.",
+    "redFlags": [
+      {
+        "label": "Not HTTPS",
+        "explanation": "The address starts with http, so the connection is not encrypted."
+      },
+      {
+        "label": "Asks for a card number to sign in",
+        "explanation": "A sign-in page needs only your email and password."
+      },
+      {
+        "label": "Offer-style domain",
+        "explanation": "The domain is built around the word 'free' and is not the service's own site."
+      }
+    ]
+  },
+  {
+    "type": "LOGIN_PAGE",
+    "difficulty": 2,
+    "title": "College portal sign-in",
+    "sender": null,
+    "subject": null,
+    "url": "https://portal.northfieldcollege.example/login",
+    "content": "Northfield College Student Portal\nStudent ID\nPassword",
+    "phishing": false,
+    "explanation": "Safe: the address uses https, the domain is the college's own (northfieldcollege.example), and it asks only for ID and password.",
+    "redFlags": []
+  },
+  {
+    "type": "LOGIN_PAGE",
+    "difficulty": 3,
+    "title": "Tax refund claim page",
+    "sender": null,
+    "subject": null,
+    "url": "https://national-tax-refund.example/claim",
+    "content": "National Tax Portal: Claim your refund\nPAN\nBank account number\nOTP",
+    "phishing": true,
+    "explanation": "This is a fake refund page. The https padlock does not make it genuine.",
+    "redFlags": [
+      {
+        "label": "https is not proof",
+        "explanation": "Scammers can also get https. Always read the domain."
+      },
+      {
+        "label": "Unofficial domain",
+        "explanation": "The real site would not be national-tax-refund.example."
+      },
+      {
+        "label": "Asks for your OTP",
+        "explanation": "An OTP is for you only. Never type it on a page you reached from a message."
+      }
+    ]
+  },
+  {
+    "type": "LOGIN_PAGE",
+    "difficulty": 3,
+    "title": "Bank sign-in page",
+    "sender": null,
+    "subject": null,
+    "url": "https://netbanking.safetrustbank.example/login",
+    "content": "SafeTrust NetBanking\nUser ID\nPassword",
+    "phishing": false,
+    "explanation": "Safe: https, the domain is the bank's own (safetrustbank.example), and it asks only for User ID and password, not a PIN or OTP.",
+    "redFlags": []
+  },
+  {
+    "type": "LOGIN_PAGE",
+    "difficulty": 3,
+    "title": "Look-alike bank address",
+    "sender": null,
+    "subject": null,
+    "url": "https://www.safetrustbnak.example/login",
+    "content": "SafeTrust NetBanking\nUser ID\nPassword",
+    "phishing": true,
+    "explanation": "This is a fake page on a look-alike domain.",
+    "redFlags": [
+      {
+        "label": "Misspelled domain",
+        "explanation": "safetrustbnak.example has two letters swapped compared with safetrustbank.example."
+      },
+      {
+        "label": "The padlock does not prove it is genuine",
+        "explanation": "https only means the connection is encrypted, not that the site is the real bank."
+      }
+    ]
+  },
+  {
+    "type": "CHAT",
+    "difficulty": 2,
+    "title": "Fake payment support chat",
+    "sender": "QuickPay Support",
+    "subject": null,
+    "url": null,
+    "content": "Them: We noticed a failed payment of Rs 4,999 from your account.\nYou: I did not make any payment.\nThem: To cancel it, install the AnyHelp app and share the 9-digit code.\nYou: Why do you need that?\nThem: It lets us reverse the payment. Do it now before the money leaves.",
+    "phishing": true,
+    "explanation": "This is a remote-access scam.",
+    "redFlags": [
+      {
+        "label": "Unexpected support contact",
+        "explanation": "You did not contact support. They contacted you."
+      },
+      {
+        "label": "Asks you to install a remote-access app",
+        "explanation": "The code gives them control of your phone and your banking apps."
+      },
+      {
+        "label": "Urgency",
+        "explanation": "'Before the money leaves' is meant to rush you."
+      }
+    ]
+  },
+  {
+    "type": "CHAT",
+    "difficulty": 1,
+    "title": "Meeting plans with a friend",
+    "sender": "Rohan",
+    "subject": null,
+    "url": null,
+    "content": "Them: Hey, it is Rohan. Are we meeting at the canteen at 4?\nYou: Yes, see you there.\nThem: Great. Bring the notes, I will bring the charger.",
+    "phishing": false,
+    "explanation": "Safe: a known contact and a normal plan, with no money, links or codes.",
+    "redFlags": []
+  },
+  {
+    "type": "CHAT",
+    "difficulty": 2,
+    "title": "Class group reminder",
+    "sender": "Class coordinator (class group)",
+    "subject": null,
+    "url": null,
+    "content": "Them: Reminder: the lab submission portal closes on Friday at 5 pm.\nYou: Is the link on the college portal?\nThem: Yes, log in to the portal as usual and open Labs. No need to use any other link.\nYou: Thanks!",
+    "phishing": false,
+    "explanation": "Safe: it sends you to the usual portal, asks for no details, and involves no money or new links.",
+    "redFlags": []
+  },
+  {
+    "type": "CHAT",
+    "difficulty": 3,
+    "title": "Investment tips group",
+    "sender": "Smart Wealth Tips",
+    "subject": null,
+    "url": null,
+    "content": "Them: Our members earned 40% last month. Join our private group today.\nYou: How does it work?\nThem: Send Rs 10,000 to start. You can see profits in the app within a day.\nYou: Can I withdraw?\nThem: Yes, after paying 10% tax on the profit. Many have already withdrawn.",
+    "phishing": true,
+    "explanation": "This is an investment scam.",
+    "redFlags": [
+      {
+        "label": "Guaranteed high returns",
+        "explanation": "Genuine investments cannot promise 40% a month."
+      },
+      {
+        "label": "Pay to withdraw",
+        "explanation": "Being asked for a fee before you can take your money out is a classic scam step."
+      },
+      {
+        "label": "Fake social proof",
+        "explanation": "'Many have already withdrawn' is a claim you cannot check."
+      }
+    ]
+  },
+  {
+    "type": "CHAT",
+    "difficulty": 3,
+    "title": "Bank chat inside the app",
+    "sender": "SafeTrust support (in the SafeTrust app)",
+    "subject": null,
+    "url": null,
+    "content": "Them: Hello, how can I help?\nYou: My card is blocked.\nThem: I can see a block was set from your app at 10 am. Do you want to unblock it?\nYou: Yes.\nThem: Please use the Unblock card option in the app. We will never ask for your PIN, OTP or password here.",
+    "phishing": false,
+    "explanation": "Safe: you started the chat inside the official app, it uses the app's own option, and it asks for nothing sensitive.",
+    "redFlags": []
+  }
+]

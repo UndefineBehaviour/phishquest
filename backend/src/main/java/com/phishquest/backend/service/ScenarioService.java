@@ -10,12 +10,13 @@ import com.phishquest.backend.repository.UserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Map;
+import java.util.Set;
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Random;
-import java.util.Set;
 
 @Service
 public class ScenarioService {
@@ -31,6 +32,7 @@ public class ScenarioService {
     private final UserRepository users;
     private final AttemptRepository attempts;
     private final Random random = new Random();
+    private static final Set<String> TYPES = Set.of("EMAIL", "SMS", "LOGIN_PAGE", "CHAT");
 
     public ScenarioService(ScenarioRepository repo, UserRepository users, AttemptRepository attempts) {
         this.repo = repo;
@@ -102,4 +104,45 @@ public class ScenarioService {
                 attempts.totalPoints(username),
                 level);
     }
+
+    @Transactional
+    public Map<String, Integer> importScenarios(List<ScenarioImport> items) {
+        int added = 0, skipped = 0;
+        for (ScenarioImport i : items) {
+            String error = check(i);
+            if (error != null) throw new IllegalArgumentException(error); // rolls back the whole batch
+            if (repo.existsByTitle(i.title())) { skipped++; continue; }
+
+            Scenario s = new Scenario();
+            s.setType(i.type());
+            s.setDifficulty(i.difficulty());
+            s.setTitle(i.title());
+            s.setSender(i.sender());
+            s.setSubject(i.subject());
+            s.setUrl(i.url());
+            s.setContent(i.content());
+            s.setPhishing(i.phishing());
+            s.setExplanation(i.explanation());
+            if (i.redFlags() != null) i.redFlags().forEach(f -> s.addRedFlag(f.label(), f.explanation()));
+            repo.save(s);
+            added++;
+        }
+        return Map.of("added", added, "skipped", skipped);
+    }
+
+    private static String check(ScenarioImport i) {
+        String name = String.valueOf(i.title());
+        if (i.type() == null || !TYPES.contains(i.type())) return name + ": type must be EMAIL, SMS, LOGIN_PAGE or CHAT";
+        if (i.difficulty() < 1 || i.difficulty() > 3) return name + ": difficulty must be 1, 2 or 3";
+        if (blank(i.title()) || blank(i.content())) return name + ": title and content are required";
+        if (i.type().equals("EMAIL") && (blank(i.sender()) || blank(i.subject()))) return name + ": email needs sender and subject";
+        if ((i.type().equals("SMS") || i.type().equals("CHAT")) && blank(i.sender())) return name + ": needs a sender";
+        if (i.type().equals("LOGIN_PAGE") && blank(i.url())) return name + ": login page needs a url";
+        if (i.phishing() && (i.redFlags() == null || i.redFlags().isEmpty())) return name + ": a phishing scenario needs red flags";
+        if (over(i.sender(), 120) || over(i.subject(), 200) || over(i.url(), 300)) return name + ": sender, subject or url is too long";
+        return null;
+    }
+
+    private static boolean blank(String s) { return s == null || s.isBlank(); }
+    private static boolean over(String s, int max) { return s != null && s.length() > max; }
 }

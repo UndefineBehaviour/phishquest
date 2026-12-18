@@ -7,4 +7,5 @@ import java.util.List;
 
 public interface ScenarioRepository extends JpaRepository<Scenario, Long> {
     List<Scenario> findByDifficulty(int difficulty);
+    boolean existsByTitle(String title);
 }
