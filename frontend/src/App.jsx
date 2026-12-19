@@ -4,6 +4,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Play from "./pages/Play";
 import Assessment from "./pages/Assessment";
+import Instructor from "./pages/Instructor";
 
 export default function App() {
   const [user, setUser] = useState(null);
@@ -29,6 +30,7 @@ export default function App() {
           element={user ? <Play user={user} onLogout={() => setUser(null)} /> : <Navigate to="/login" />}
         />
         <Route path="/assessment/:type" element={user ? <Assessment /> : <Navigate to="/login" />} />
+        <Route path="/instructor" element={user && user.role === "INSTRUCTOR" ? <Instructor /> : <Navigate to="/" />} />
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
     </BrowserRouter>

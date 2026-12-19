@@ -204,3 +204,12 @@ a { color: var(--accent); text-underline-offset: 0.2em; }
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin-bottom: var(--space-3); }
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { padding: var(--space-2) var(--space-3) var(--space-2) 0; text-align: left; border-bottom: 1px solid var(--line); }
+.table th { color: var(--muted); font-size: 0.875rem; font-weight: 600; }
+.table meter { width: 8rem; vertical-align: middle; }
+h2 + .stats, .stats + h3 { margin-top: var(--space-3); }
+h3 { margin-top: var(--space-4); }

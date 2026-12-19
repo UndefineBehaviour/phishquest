@@ -13,6 +13,9 @@ public interface AssessmentAnswerRepository extends JpaRepository<AssessmentAnsw
 
     long countByUserUsernameAndTestTypeAndCorrectTrue(String username, String testType);
 
+    @Query("select a from AssessmentAnswer a join fetch a.user join fetch a.scenario")
+    List<AssessmentAnswer> findAllForDashboard();
+
     @Query("select a.scenario.id from AssessmentAnswer a where a.user.username = :u and a.testType = :t")
     List<Long> answeredIds(@Param("u") String u, @Param("t") String t);
 }

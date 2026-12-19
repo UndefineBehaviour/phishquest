@@ -81,6 +81,7 @@ export default function Play({ user, onLogout }) {
         <h1 className="brand">PhishQuest</h1>
         <div className="who">
           <span>{user.username}, {user.role === "INSTRUCTOR" ? "instructor" : "player"}</span>
+                    {user.role === "INSTRUCTOR" && <Link to="/instructor">Dashboard</Link>}
           <button className="btn btn-quiet" onClick={logout}>Log out</button>
         </div>
       </header>

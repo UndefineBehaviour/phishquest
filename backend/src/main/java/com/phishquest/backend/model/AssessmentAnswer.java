@@ -8,6 +8,10 @@ import java.time.LocalDateTime;
        uniqueConstraints = @UniqueConstraint(columnNames = {"user_id", "test_type", "scenario_id"}))
 public class AssessmentAnswer {
 
+    public AppUser getUser() { return user; }
+    public String getTestType() { return testType; }
+    public Scenario getScenario() { return scenario; }
+    public boolean isCorrect() { return correct; }
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

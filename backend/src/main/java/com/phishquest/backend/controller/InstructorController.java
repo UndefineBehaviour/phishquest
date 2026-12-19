@@ -1,6 +1,8 @@
 package com.phishquest.backend.controller;
 
+import com.phishquest.backend.dto.DashboardDto;
 import com.phishquest.backend.dto.ScenarioImport;
+import com.phishquest.backend.service.DashboardService;
 import com.phishquest.backend.service.ScenarioService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -13,9 +15,11 @@ import java.util.Map;
 public class InstructorController {
 
     private final ScenarioService service;
+    private final DashboardService dashboard;
 
-    public InstructorController(ScenarioService service) {
+    public InstructorController(ScenarioService service, DashboardService dashboard) {
         this.service = service;
+        this.dashboard = dashboard;
     }
 
     @PostMapping("/scenarios/import")
@@ -25,5 +29,10 @@ public class InstructorController {
         } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
         }
+    }
+
+    @GetMapping("/dashboard")
+    public DashboardDto dashboard() {
+        return dashboard.build();
     }
 }
