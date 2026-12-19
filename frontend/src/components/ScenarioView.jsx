@@ -68,10 +68,10 @@ function LoginPageView({ s }) {
 const VIEWS = { EMAIL: EmailView, SMS: SmsView, LOGIN_PAGE: LoginPageView, CHAT: ChatView };
 const NAMES = { EMAIL: "Email", SMS: "SMS", LOGIN_PAGE: "Login page", CHAT: "Chat" };
 
-export default function ScenarioView({ scenario }) {
+export default function ScenarioView({ scenario, ref }) {
   const View = VIEWS[scenario.type] ?? EmailView;
   return (
-    <section className="scenario" aria-label="Scenario">
+    <section className="scenario" aria-label="Scenario" ref={ref} tabIndex={-1}>
       <div className="scenario-head">
         <span>{NAMES[scenario.type] ?? scenario.type}</span>
         <span>Level {scenario.difficulty}</span>

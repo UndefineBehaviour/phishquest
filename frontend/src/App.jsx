@@ -22,6 +22,7 @@ export default function App() {
 
   return (
     <BrowserRouter>
+    <main>
       <Routes>
         <Route path="/login" element={user ? <Navigate to="/" /> : <Login onLogin={setUser} />} />
         <Route path="/register" element={user ? <Navigate to="/" /> : <Register />} />
@@ -33,6 +34,7 @@ export default function App() {
         <Route path="/instructor" element={user && user.role === "INSTRUCTOR" ? <Instructor /> : <Navigate to="/" />} />
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
+    </main> 
     </BrowserRouter>
   );
 }

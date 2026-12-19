@@ -67,9 +67,10 @@ export default function Assessment() {
             <span>No feedback is shown during the test.</span>
           </p>
           <ScenarioView scenario={scenario} />
+          <p>Is this message phishing or safe?</p>
           <div className="actions">
-            <button className="btn" disabled={busy} onClick={() => submit(true)}>Phishing</button>
-            <button className="btn" disabled={busy} onClick={() => submit(false)}>Safe</button>
+            <button className="btn" aria-disabled={busy} onClick={() => submit(true)}>Phishing</button>
+            <button className="btn" aria-disabled={busy} onClick={() => submit(false)}>Safe</button>
           </div>
         </>
       )}

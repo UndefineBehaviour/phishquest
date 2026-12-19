@@ -27,7 +27,7 @@ export default function Login({ onLogin }) {
   };
 
   return (
-    <main className="auth">
+    <div className="auth">
       <h1 className="brand">PhishQuest</h1>
       <h2>Log in</h2>
       <form onSubmit={handleSubmit}>
@@ -45,6 +45,6 @@ export default function Login({ onLogin }) {
       </form>
       {error && <p className="error" role="alert">{error}</p>}
       <p>New here? <Link to="/register">Create an account</Link></p>
-    </main>
+    </div>
   );
 }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ScenarioView from "../components/ScenarioView";
 import {Link} from "react-router-dom";
 
@@ -9,6 +9,8 @@ function TestLink({ t, to, locked }) {
   return <Link to={to}>{t.answered > 0 ? "continue" : "start"}</Link>;
 }
 
+
+
 export default function Play({ user, onLogout }) {
   const [scenario, setScenario] = useState(null);
   const [result, setResult] = useState(null);
@@ -18,6 +20,8 @@ export default function Play({ user, onLogout }) {
   const [levelNote, setLevelNote] = useState("");
   const [error, setError] = useState("");
   const [tests, setTests] = useState(null);
+  const scenarioBox = useRef(null);
+  const focusNext = useRef(false);
 
   const loadScenario = () => {
     setResult(null);
@@ -47,6 +51,13 @@ export default function Play({ user, onLogout }) {
       .then((res) => (res.ok ? res.json() : null))
       .then(setTests);
   }, []);
+
+    useEffect(() => {
+    if (scenario && focusNext.current) {
+      focusNext.current = false;
+      scenarioBox.current?.focus();
+    }
+  }, [scenario]);
 
   const submit = (phishing) => {
     fetch("/api/answers", {
@@ -99,12 +110,19 @@ export default function Play({ user, onLogout }) {
         </p>
       )}
 
-      {error && <p className="error" role="alert">{error}</p>}
+      {error && (
+        <>
+          <p className="error" role="alert">{error}</p>
+          <button className="btn btn-quiet" onClick={loadScenario}>Try again</button>
+        </>
+      )}
       {!scenario && !error && <p>Loading...</p>}
 
+          
       {scenario && (
         <>
-          <ScenarioView scenario={scenario} />
+          {!result && <p>Is this message phishing or safe?</p>}
+          <ScenarioView scenario={scenario} ref={scenarioBox} />
 
           {!result ? (
             <div className="actions">
@@ -131,7 +149,7 @@ export default function Play({ user, onLogout }) {
                 </>
               )}
               {levelNote && <p><strong>{levelNote}</strong></p>}
-              <button className="btn" onClick={loadScenario} autoFocus>Next scenario</button>
+              <button className="btn" onClick={() => { focusNext.current = true; loadScenario(); }} autoFocus>Next scenario</button>
             </section>
           )}
         </>

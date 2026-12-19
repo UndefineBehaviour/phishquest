@@ -28,7 +28,7 @@ export default function Register() {
   };
 
   return (
-    <main className="auth">
+    <div className="auth">
       <h1 className="brand">PhishQuest</h1>
       <h2>Create an account</h2>
       {done ? (
@@ -50,6 +50,6 @@ export default function Register() {
       )}
       {error && <p className="error" role="alert">{error}</p>}
       <p>Already registered? <Link to="/login">Log in</Link></p>
-    </main>
+    </div>
   );
 }
