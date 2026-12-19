@@ -39,6 +39,9 @@ public class Scenario {
     @Column(length = 300)
     private String url;
 
+    @Column(length = 10)
+    private String pool = "PLAY";
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public String getType() { return type; }
@@ -59,6 +62,8 @@ public class Scenario {
     public void setSubject(String subject) { this.subject = subject; }
     public String getUrl() { return url; }
     public void setUrl(String url) { this.url = url; }
+    public String getPool() { return pool; }
+    public void setPool(String pool) { this.pool = pool; }
 
         @OneToMany(mappedBy = "scenario", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<RedFlag> redFlags = new ArrayList<>();

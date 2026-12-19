@@ -1,5 +1,13 @@
 import { useEffect, useState } from "react";
 import ScenarioView from "../components/ScenarioView";
+import {Link} from "react-router-dom";
+
+function TestLink({ t, to, locked }) {
+  if (t.total === 0) return "not available";
+  if (t.done) return `done, ${t.score} of ${t.total}`;
+  if (locked) return "after the pre-test";
+  return <Link to={to}>{t.answered > 0 ? "continue" : "start"}</Link>;
+}
 
 export default function Play({ user, onLogout }) {
   const [scenario, setScenario] = useState(null);
@@ -9,6 +17,7 @@ export default function Play({ user, onLogout }) {
   const [level, setLevel] = useState(1);
   const [levelNote, setLevelNote] = useState("");
   const [error, setError] = useState("");
+  const [tests, setTests] = useState(null);
 
   const loadScenario = () => {
     setResult(null);
@@ -23,7 +32,7 @@ export default function Play({ user, onLogout }) {
       .catch((e) => setError(e.message));
   };
 
-  useEffect(() => {
+    useEffect(() => {
     loadScenario();
     fetch("/api/stats/me")
       .then((res) => (res.ok ? res.json() : null))
@@ -34,6 +43,9 @@ export default function Play({ user, onLogout }) {
           setLevel(s.level);
         }
       });
+    fetch("/api/assessment/status")
+      .then((res) => (res.ok ? res.json() : null))
+      .then(setTests);
   }, []);
 
   const submit = (phishing) => {
@@ -78,6 +90,13 @@ export default function Play({ user, onLogout }) {
         <span>Score <strong>{score}</strong></span>
         <span>Answered <strong>{answered}</strong></span>
       </p>
+
+      {tests && (
+        <p className="stats">
+          <span>Pre-test: <TestLink t={tests.pre} to="/assessment/pre" /></span>
+          <span>Post-test: <TestLink t={tests.post} to="/assessment/post" locked={!tests.pre.done} /></span>
+        </p>
+      )}
 
       {error && <p className="error" role="alert">{error}</p>}
       {!scenario && !error && <p>Loading...</p>}

@@ -1,0 +1,310 @@
+[
+  {
+    "pool": "PRE",
+    "type": "EMAIL",
+    "difficulty": 1,
+    "title": "Scholarship payment email",
+    "sender": "scholarship-desk@northfield-grants.example",
+    "subject": "Claim your Rs 25,000 scholarship today",
+    "url": null,
+    "content": "You have been selected for a merit scholarship. Send your Aadhaar number and bank account details by tonight to receive the payment.",
+    "phishing": true,
+    "explanation": "This is a prize-style scam that collects identity and bank details.",
+    "redFlags": [
+      {
+        "label": "Selected without applying",
+        "explanation": "You cannot win a scholarship you never applied for."
+      },
+      {
+        "label": "Asks for Aadhaar and bank details",
+        "explanation": "Money is sent to you without you handing over identity documents."
+      },
+      {
+        "label": "Deadline tonight",
+        "explanation": "The short deadline is meant to stop you from checking."
+      }
+    ]
+  },
+  {
+    "pool": "PRE",
+    "type": "EMAIL",
+    "difficulty": 2,
+    "title": "Password reset code",
+    "sender": "no-reply@shopmart.example",
+    "subject": "Your password reset code",
+    "url": null,
+    "content": "You asked to reset your ShopMart password. Enter code 731905 in the app within 10 minutes. If this was not you, ignore this email and your password stays the same.",
+    "phishing": false,
+    "explanation": "Safe: no link, it matches an action you took, and ignoring it changes nothing.",
+    "redFlags": []
+  },
+  {
+    "pool": "PRE",
+    "type": "SMS",
+    "difficulty": 2,
+    "title": "SIM block notice",
+    "sender": "+91 99XXX XX654",
+    "subject": null,
+    "url": null,
+    "content": "TeleLink: Your SIM will be blocked in 2 hours as KYC is pending. Reply YES to this number to continue service.",
+    "phishing": true,
+    "explanation": "This is a smishing message that pushes you to respond to a scammer.",
+    "redFlags": [
+      {
+        "label": "Threat with a short deadline",
+        "explanation": "Two hours is meant to make you panic."
+      },
+      {
+        "label": "Reply to a personal number",
+        "explanation": "Telecom companies do not ask you to reply YES to a mobile number."
+      },
+      {
+        "label": "Ordinary mobile number",
+        "explanation": "Companies send alerts from registered sender IDs, not personal numbers."
+      }
+    ]
+  },
+  {
+    "pool": "PRE",
+    "type": "SMS",
+    "difficulty": 3,
+    "title": "Bill payment confirmation",
+    "sender": "VK-CITYPW",
+    "subject": null,
+    "url": null,
+    "content": "CityPower: Payment of Rs 1,450 received for bill 20481 on 16-Dec. Thank you. For queries use the CityPower app.",
+    "phishing": false,
+    "explanation": "Safe: it only confirms a payment, has no link, and sends you to the official app for questions.",
+    "redFlags": []
+  },
+  {
+    "pool": "PRE",
+    "type": "LOGIN_PAGE",
+    "difficulty": 3,
+    "title": "Sign-in page with a domain trick",
+    "sender": null,
+    "subject": null,
+    "url": "https://shopmart.account-verify.example/signin",
+    "content": "ShopMart Sign in\nEmail\nPassword\nOTP",
+    "phishing": true,
+    "explanation": "This is a fake sign-in page that hides its real domain behind a familiar name.",
+    "redFlags": [
+      {
+        "label": "Brand name is only a subdomain",
+        "explanation": "The real domain is account-verify.example. shopmart is just a word in front of it."
+      },
+      {
+        "label": "Asks for an OTP up front",
+        "explanation": "An OTP is for you only. A sign-in page reached from a link should not ask for it."
+      },
+      {
+        "label": "https is not proof",
+        "explanation": "The padlock only means the connection is encrypted, not that the site is genuine."
+      }
+    ]
+  },
+  {
+    "pool": "PRE",
+    "type": "LOGIN_PAGE",
+    "difficulty": 1,
+    "title": "Library portal sign-in",
+    "sender": null,
+    "subject": null,
+    "url": "https://library.northfieldcollege.example/login",
+    "content": "Northfield College Library\nMember ID\nPassword",
+    "phishing": false,
+    "explanation": "Safe: https, the domain is the college's own (northfieldcollege.example), and it asks only for ID and password.",
+    "redFlags": []
+  },
+  {
+    "pool": "PRE",
+    "type": "CHAT",
+    "difficulty": 2,
+    "title": "Seller asks you to pay outside the app",
+    "sender": "GadgetHub Seller",
+    "subject": null,
+    "url": null,
+    "content": "Them: The phone you asked about is available at Rs 9,999.\nYou: Can I pay on the ShopMart app?\nThem: Pay directly to my UPI for a further discount. The app takes a fee.\nYou: Will it ship today?\nThem: Yes, but pay now. Three other buyers are waiting.",
+    "phishing": true,
+    "explanation": "This is a fake seller scam.",
+    "redFlags": [
+      {
+        "label": "Payment outside the platform",
+        "explanation": "Paying outside the app removes the platform's buyer protection."
+      },
+      {
+        "label": "Price that is too good",
+        "explanation": "A big discount is bait."
+      },
+      {
+        "label": "Pressure to pay now",
+        "explanation": "Other buyers waiting is meant to rush you."
+      }
+    ]
+  },
+  {
+    "pool": "PRE",
+    "type": "CHAT",
+    "difficulty": 3,
+    "title": "Courier asks for your gate",
+    "sender": "FastPost delivery agent",
+    "subject": null,
+    "url": null,
+    "content": "Them: Your parcel is arriving at 4 pm. Which gate?\nYou: Gate 2.\nThem: Okay. I will call from the number on the tracking page when I arrive.\nYou: Thanks.",
+    "phishing": false,
+    "explanation": "Safe: it asks only for a delivery location, no OTP, payment or link, and it points to the tracking page you already have.",
+    "redFlags": []
+  },
+  {
+    "pool": "POST",
+    "type": "EMAIL",
+    "difficulty": 1,
+    "title": "Cashback reward email",
+    "sender": "rewards@quickpay-cashback.example",
+    "subject": "Your Rs 3,000 cashback is waiting",
+    "url": null,
+    "content": "You qualify for cashback on your last UPI payments. Confirm your UPI PIN at http://quickpay-cashback.example/claim within 24 hours.",
+    "phishing": true,
+    "explanation": "This is a reward scam that steals your UPI PIN.",
+    "redFlags": [
+      {
+        "label": "Asks for your UPI PIN",
+        "explanation": "You never need your PIN to receive money."
+      },
+      {
+        "label": "Deadline of 24 hours",
+        "explanation": "The short deadline is meant to stop you from checking."
+      },
+      {
+        "label": "Look-alike link",
+        "explanation": "The link is not the payment app's own domain."
+      }
+    ]
+  },
+  {
+    "pool": "POST",
+    "type": "EMAIL",
+    "difficulty": 2,
+    "title": "Fee receipt email",
+    "sender": "accounts@northfieldcollege.example",
+    "subject": "Fee receipt for semester 2",
+    "url": null,
+    "content": "Your fee payment of Rs 18,500 was received on 15 December. The receipt is available in the student portal under Payments. No further action is needed.",
+    "phishing": false,
+    "explanation": "Safe: no link, it sends you to the portal you already use, and it asks for nothing.",
+    "redFlags": []
+  },
+  {
+    "pool": "POST",
+    "type": "SMS",
+    "difficulty": 2,
+    "title": "Gas subsidy message",
+    "sender": "+91 94XXX XX873",
+    "subject": null,
+    "url": null,
+    "content": "GasConnect: Your cylinder subsidy of Rs 1,200 is pending. Verify your Aadhaar and bank details at http://gasconnect-subsidy.example/verify today.",
+    "phishing": true,
+    "explanation": "This is a smishing message that collects identity and bank details.",
+    "redFlags": [
+      {
+        "label": "Pending money you did not expect",
+        "explanation": "Scammers dangle a payment to get your details."
+      },
+      {
+        "label": "Asks for Aadhaar and bank details through a link",
+        "explanation": "Subsidies are managed through official channels, not a texted link."
+      },
+      {
+        "label": "Ordinary mobile number",
+        "explanation": "Companies send alerts from registered sender IDs, not personal numbers."
+      }
+    ]
+  },
+  {
+    "pool": "POST",
+    "type": "SMS",
+    "difficulty": 3,
+    "title": "Appointment reminder",
+    "sender": "VM-CAREHP",
+    "subject": null,
+    "url": null,
+    "content": "CarePlus Clinic: Reminder of your appointment on 21-Dec at 10:30 AM. To reschedule, call the clinic number on your appointment slip.",
+    "phishing": false,
+    "explanation": "Safe: it only reminds you, has no link, and sends you to a number you already have.",
+    "redFlags": []
+  },
+  {
+    "pool": "POST",
+    "type": "LOGIN_PAGE",
+    "difficulty": 3,
+    "title": "Portal address with a digit",
+    "sender": null,
+    "subject": null,
+    "url": "https://www.northfieldcol1ege.example/login",
+    "content": "Northfield College Student Portal\nStudent ID\nPassword",
+    "phishing": true,
+    "explanation": "This is a fake page on a look-alike domain.",
+    "redFlags": [
+      {
+        "label": "Digit instead of a letter",
+        "explanation": "northfieldcol1ege uses the number 1 in place of the letter l."
+      },
+      {
+        "label": "The padlock does not prove it is genuine",
+        "explanation": "https only means the connection is encrypted, not that the site is the real college."
+      }
+    ]
+  },
+  {
+    "pool": "POST",
+    "type": "LOGIN_PAGE",
+    "difficulty": 1,
+    "title": "Wallet sign-in page",
+    "sender": null,
+    "subject": null,
+    "url": "https://app.quickpay.example/login",
+    "content": "QuickPay\nMobile number\nPassword",
+    "phishing": false,
+    "explanation": "Safe: https, the domain is the service's own, and it asks only for mobile number and password.",
+    "redFlags": []
+  },
+  {
+    "pool": "POST",
+    "type": "CHAT",
+    "difficulty": 2,
+    "title": "Card desk asks for OTP",
+    "sender": "SafeTrust Card Desk",
+    "subject": null,
+    "url": null,
+    "content": "Them: Your card has a suspicious purchase of Rs 7,800. Did you make it?\nYou: No.\nThem: We will block it. Please send the OTP you just received to confirm your identity.\nYou: Is that safe?\nThem: Yes, it is the standard process. Send it within 5 minutes.",
+    "phishing": true,
+    "explanation": "This is an OTP theft scam.",
+    "redFlags": [
+      {
+        "label": "Unexpected contact about your card",
+        "explanation": "You did not start this conversation."
+      },
+      {
+        "label": "Asks for your OTP",
+        "explanation": "An OTP is for you only, and a real bank never asks for it."
+      },
+      {
+        "label": "Reassurance and a time limit",
+        "explanation": "Saying it is standard and giving 5 minutes is meant to stop you from thinking."
+      }
+    ]
+  },
+  {
+    "pool": "POST",
+    "type": "CHAT",
+    "difficulty": 3,
+    "title": "Interview scheduling chat",
+    "sender": "Recruiter (company careers page)",
+    "subject": null,
+    "url": null,
+    "content": "Them: Thanks for applying through our careers page. Can we schedule an interview call tomorrow at 11 am?\nYou: Yes, what is the format?\nThem: A 30-minute video call. The link will arrive from our official email, and there is no fee at any stage.\nYou: Great.",
+    "phishing": false,
+    "explanation": "Safe: you applied first, there is no fee, and the link comes from the company's official email.",
+    "redFlags": []
+  }
+]

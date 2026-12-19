@@ -47,12 +47,13 @@ public class ScenarioService {
     @Transactional(readOnly = true)
     public Optional<ScenarioDto> nextScenario(String username) {
         AppUser user = users.findByUsername(username).orElseThrow();
-        List<Scenario> atLevel = repo.findByDifficulty(levelOf(user));
+        List<Scenario> playable = repo.findPlayable();
+        List<Scenario> atLevel = playable.stream().filter(s -> s.getDifficulty() == levelOf(user)).toList();
         Set<Long> seen = new HashSet<>(attempts.answeredScenarioIds(username));
         List<Scenario> unseen = atLevel.stream().filter(s -> !seen.contains(s.getId())).toList();
 
         // shortcut: if nothing is unseen at this level the player repeats one; fixed by writing more scenarios
-        List<Scenario> pool = !unseen.isEmpty() ? unseen : (!atLevel.isEmpty() ? atLevel : repo.findAll());
+        List<Scenario> pool = !unseen.isEmpty() ? unseen : (!atLevel.isEmpty() ? atLevel : playable);
         if (pool.isEmpty()) return Optional.empty();
         return Optional.of(ScenarioDto.from(pool.get(random.nextInt(pool.size()))));
     }
@@ -123,6 +124,7 @@ public class ScenarioService {
             s.setContent(i.content());
             s.setPhishing(i.phishing());
             s.setExplanation(i.explanation());
+            s.setPool(i.pool() == null ? "PLAY" : i.pool());
             if (i.redFlags() != null) i.redFlags().forEach(f -> s.addRedFlag(f.label(), f.explanation()));
             repo.save(s);
             added++;
@@ -140,6 +142,7 @@ public class ScenarioService {
         if (i.type().equals("LOGIN_PAGE") && blank(i.url())) return name + ": login page needs a url";
         if (i.phishing() && (i.redFlags() == null || i.redFlags().isEmpty())) return name + ": a phishing scenario needs red flags";
         if (over(i.sender(), 120) || over(i.subject(), 200) || over(i.url(), 300)) return name + ": sender, subject or url is too long";
+        if (i.pool() != null && !Set.of("PLAY", "PRE", "POST").contains(i.pool())) return name + ": pool must be PLAY, PRE or POST";
         return null;
     }
 
