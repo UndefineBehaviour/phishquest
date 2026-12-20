@@ -1,6 +1,8 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import ScenarioView from "../components/ScenarioView";
+import { ShieldCheck, ShieldWarning } from "../icons.js";
+import CaseFile from "../components/CaseFile.jsx";
+import CountUp from "../components/CountUp.jsx";
 
 export default function Assessment() {
   const { type } = useParams();
@@ -12,26 +14,31 @@ export default function Assessment() {
 
   const message = async (res, fallback) => (await res.json().catch(() => ({}))).error || fallback;
 
-  const refresh = () =>
-    Promise.all([
-      fetch(`/api/assessment/${type}/next`).then(async (res) => {
-        if (res.status === 204) return null;
-        if (!res.ok) throw new Error(await message(res, "Could not load the test"));
-        return res.json();
-      }),
-      fetch("/api/assessment/status").then((res) => res.json()),
-    ])
-      .then(([sc, st]) => {
-        setScenario(sc);
-        setStatus(st[key]);
-      })
-      .catch((e) => setError(e.message));
+  const refresh = useCallback(
+    () =>
+      Promise.all([
+        fetch(`/api/assessment/${type}/next`).then(async (res) => {
+          if (res.status === 204) return null;
+          if (!res.ok) throw new Error(await message(res, "Could not load the test"));
+          return res.json();
+        }),
+        fetch("/api/assessment/status").then((res) => res.json()),
+      ])
+        .then(([sc, st]) => {
+          setScenario(sc);
+          setStatus(st[key]);
+          setError("");
+        })
+        .catch((e) => setError(e.message)),
+    [type, key],
+  );
 
   useEffect(() => {
     refresh();
-  }, [type]);
+  }, [refresh]);
 
   const submit = (phishing) => {
+    if (busy) return;
     setBusy(true);
     fetch(`/api/assessment/${type}/answers`, {
       method: "POST",
@@ -47,33 +54,50 @@ export default function Assessment() {
   };
 
   return (
-    <>
-      <header className="topbar">
-        <h1 className="brand">PhishQuest</h1>
-        <Link to="/">Back to the game</Link>
-      </header>
-      <h2>{key === "post" ? "Post-test" : "Pre-test"}</h2>
+    <div className="assess">
+      <h1>{key === "post" ? "Post-test" : "Pre-test"}</h1>
+      <p className="assess-note">
+        <span>Assessment mode: no feedback and no points until the end.</span>
+      </p>
 
       {error && <p className="error" role="alert">{error}</p>}
 
       {status && !scenario && !error && (
-        <p>Test complete. You got {status.score} of {status.total} right.</p>
+        <section className="panel">
+          <h2>Test complete</h2>
+          <p className="score-big">
+            <CountUp value={status.score} /> of {status.total}
+          </p>
+          <p>
+            {key === "pre"
+              ? "Now play a few missions. When you have practised, come back for the post-test."
+              : "Thank you. Your answers help show whether the game improves how people spot scams."}
+          </p>
+          <Link className="btn" to="/">Back to the game</Link>
+        </section>
       )}
 
       {status && scenario && (
         <>
-          <p className="stats">
-            <span>Question <strong>{status.answered + 1}</strong> of {status.total}</span>
-            <span>No feedback is shown during the test.</span>
+          <p className="assess-note" role="status">
+            <span>
+              Question <strong>{status.answered + 1}</strong> of {status.total}
+            </span>
           </p>
-          <ScenarioView scenario={scenario} />
-          <p>Is this message phishing or safe?</p>
-          <div className="actions">
-            <button className="btn" aria-disabled={busy} onClick={() => submit(true)}>Phishing</button>
-            <button className="btn" aria-disabled={busy} onClick={() => submit(false)}>Safe</button>
+          <CaseFile scenario={scenario} />
+          <p className="prompt">Is this message phishing or safe?</p>
+          <div className="verdict-actions" role="group" aria-label="Your verdict">
+            <button className="btn btn-danger btn-lg" aria-disabled={busy} onClick={() => submit(true)}>
+              <ShieldWarning weight="fill" aria-hidden="true" />
+              Phishing
+            </button>
+            <button className="btn btn-safe btn-lg" aria-disabled={busy} onClick={() => submit(false)}>
+              <ShieldCheck weight="fill" aria-hidden="true" />
+              Safe
+            </button>
           </div>
         </>
       )}
-    </>
+    </div>
   );
 }

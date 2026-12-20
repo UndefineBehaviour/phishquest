@@ -1,0 +1,67 @@
+import { NavLink, Outlet } from "react-router-dom";
+import { BookOpenText, ChartBar, GameController, IdentificationCard, SignOut, SpeakerHigh, SpeakerSlash } from "../icons.js";
+import { rankFor } from "../game.js";
+import { useGame } from "../gameContext.js";
+import Brand from "./Brand.jsx";
+import RankEmblem from "./RankEmblem.jsx";
+
+const tabClass = ({ isActive }) => (isActive ? "tab is-active" : "tab");
+
+export default function Shell({ user, onLogout }) {
+  const { stats, soundOn, toggleSound } = useGame();
+  const rank = rankFor(stats.points);
+
+  const logout = () => {
+    fetch("/api/auth/logout", { method: "POST" }).finally(onLogout);
+  };
+
+  return (
+    <div className="shell">
+      <header className="topbar">
+        <Brand />
+        <nav className="tabs" aria-label="Main">
+          <NavLink to="/" end className={tabClass}>
+            <GameController weight="fill" aria-hidden="true" />
+            <span>Play</span>
+          </NavLink>
+          <NavLink to="/threats" className={tabClass}>
+            <BookOpenText weight="fill" aria-hidden="true" />
+            <span>Threat files</span>
+          </NavLink>
+          <NavLink to="/agent" className={tabClass}>
+            <IdentificationCard weight="fill" aria-hidden="true" />
+            <span>Agent</span>
+          </NavLink>
+          {user.role === "INSTRUCTOR" && (
+            <NavLink to="/instructor" className={tabClass}>
+              <ChartBar weight="fill" aria-hidden="true" />
+              <span>Dashboard</span>
+            </NavLink>
+          )}
+        </nav>
+        <div className="top-actions">
+          <button
+            className="btn btn-ghost icon-btn"
+            onClick={toggleSound}
+            aria-pressed={soundOn}
+            aria-label="Sound effects"
+            title="Sound effects"
+          >
+            {soundOn ? <SpeakerHigh weight="fill" aria-hidden="true" /> : <SpeakerSlash weight="fill" aria-hidden="true" />}
+          </button>
+          <NavLink to="/agent" className="agent-chip" aria-label={`${user.username}, ${rank.name}`}>
+            <RankEmblem index={rank.index} size={28} />
+            <span className="agent-name">{user.username}</span>
+          </NavLink>
+          <button className="btn btn-ghost btn-sm" onClick={logout}>
+            <SignOut weight="bold" aria-hidden="true" />
+            <span className="btn-label">Log out</span>
+          </button>
+        </div>
+      </header>
+      <main className="page">
+        <Outlet />
+      </main>
+    </div>
+  );
+}

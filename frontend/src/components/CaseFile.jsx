@@ -1,3 +1,5 @@
+import { ChatCircleDots, DeviceMobile, Envelope, Globe, Star } from "../icons.js";
+
 function EmailView({ s }) {
   return (
     <>
@@ -52,14 +54,10 @@ function LoginPageView({ s }) {
         {fields.map((label, i) => (
           <div className="field" key={label}>
             <label htmlFor={`fake-${i}`}>{label}</label>
-            <input
-              id={`fake-${i}`}
-              disabled
-              type={/password|pin/i.test(label) ? "password" : "text"}
-            />
+            <input id={`fake-${i}`} disabled type={/password|pin/i.test(label) ? "password" : "text"} />
           </div>
         ))}
-        <button className="btn" disabled>Sign in</button>
+        <button className="btn btn-ghost" disabled>Sign in</button>
       </div>
     </>
   );
@@ -67,18 +65,30 @@ function LoginPageView({ s }) {
 
 const VIEWS = { EMAIL: EmailView, SMS: SmsView, LOGIN_PAGE: LoginPageView, CHAT: ChatView };
 const NAMES = { EMAIL: "Email", SMS: "SMS", LOGIN_PAGE: "Login page", CHAT: "Chat" };
+const ICONS = { EMAIL: Envelope, SMS: DeviceMobile, LOGIN_PAGE: Globe, CHAT: ChatCircleDots };
 
-export default function ScenarioView({ scenario, ref }) {
+// A scenario shown as a paper "case file". Message text is plain text, never a clickable link.
+export default function CaseFile({ scenario, ref, children }) {
   const View = VIEWS[scenario.type] ?? EmailView;
+  const Icon = ICONS[scenario.type] ?? Envelope;
   return (
-    <section className="scenario" aria-label="Scenario" ref={ref} tabIndex={-1}>
-      <div className="scenario-head">
+    <section className="case" aria-label="Case file" ref={ref} tabIndex={-1}>
+      <div className="case-tab">
+        <Icon weight="bold" aria-hidden="true" />
         <span>{NAMES[scenario.type] ?? scenario.type}</span>
-        <span>Level {scenario.difficulty}</span>
       </div>
-      <div className="scenario-body">
+      <div className="case-head">
+        <span>Case #{String(scenario.id).padStart(3, "0")}</span>
+        <span className="case-level" role="img" aria-label={`Level ${scenario.difficulty} of 3`}>
+          {[1, 2, 3].map((n) => (
+            <Star key={n} weight="fill" className={n <= scenario.difficulty ? "on" : ""} aria-hidden="true" />
+          ))}
+        </span>
+      </div>
+      <div className="case-body">
         <View s={scenario} />
       </div>
+      {children}
     </section>
   );
 }

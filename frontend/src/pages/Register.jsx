@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import AuthLayout from "../components/AuthLayout.jsx";
 
 export default function Register() {
   const [username, setUsername] = useState("");
@@ -28,28 +29,30 @@ export default function Register() {
   };
 
   return (
-    <div className="auth">
-      <h1 className="brand">PhishQuest</h1>
-      <h2>Create an account</h2>
+    <AuthLayout>
+      <h2>Create your agent profile</h2>
       {done ? (
-        <p>Account created. <Link to="/login">Log in now</Link></p>
+        <p>
+          Profile created. <Link to="/login">Sign in now</Link>
+        </p>
       ) : (
         <form onSubmit={handleSubmit}>
+          <p className="hint">Use a nickname, not your real name. Your answers are used for learning statistics only.</p>
           <div className="field">
-            <label htmlFor="username">Username (3 to 30 letters, digits or underscores)</label>
-            <input id="username" autoComplete="username" value={username}
-                   onChange={(e) => setUsername(e.target.value)} />
+            <label htmlFor="username">Nickname (3 to 30 letters, digits or underscores)</label>
+            <input id="username" autoComplete="username" value={username} onChange={(e) => setUsername(e.target.value)} />
           </div>
           <div className="field">
             <label htmlFor="password">Password (at least 8 characters)</label>
-            <input id="password" type="password" autoComplete="new-password" value={password}
-                   onChange={(e) => setPassword(e.target.value)} />
+            <input id="password" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
           </div>
-          <button className="btn" type="submit">Register</button>
+          <button className="btn btn-lg" type="submit">Create profile</button>
         </form>
       )}
       {error && <p className="error" role="alert">{error}</p>}
-      <p>Already registered? <Link to="/login">Log in</Link></p>
-    </div>
+      <p className="auth-foot">
+        Already an agent? <Link to="/login">Sign in</Link>
+      </p>
+    </AuthLayout>
   );
 }
