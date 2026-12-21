@@ -74,6 +74,8 @@
 .region { display: inline-flex; padding: 0.1rem 0.6rem; font-size: 0.75rem; font-weight: 700; border: 1px solid currentColor; border-radius: var(--r-chip); }
 .region-india { color: var(--amber); }
 .region-world { color: var(--cyan); }
+.t-regions { display: flex; flex-wrap: wrap; gap: var(--s-1); }
+.filters .count { padding: 0 0.5rem; font-size: 0.8rem; font-weight: 700; background: color-mix(in srgb, currentColor 16%, transparent); border-radius: var(--r-chip); }
 .filters { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-3); }
 
 .threat-layout { display: grid; grid-template-columns: 19rem minmax(0, 1fr); gap: var(--s-4); align-items: start; }

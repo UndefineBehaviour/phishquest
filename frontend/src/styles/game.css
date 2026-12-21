@@ -211,6 +211,7 @@
 .fake-page { max-width: 22rem; margin-top: var(--s-3); padding-top: var(--s-3); border-top: 2px dashed var(--paper-line); }
 .fake-page h3 { color: var(--paper-ink); margin-bottom: var(--s-2); }
 .case .field label { color: var(--paper-muted); }
+.case .btn-ghost:disabled { opacity: 1; color: var(--paper-muted); box-shadow: inset 0 0 0 2px var(--paper-line); }
 .case .field input { color: var(--paper-muted); background: var(--paper-2); border-color: var(--paper-line); }
 
 .stamp {

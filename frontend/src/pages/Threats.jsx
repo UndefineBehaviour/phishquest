@@ -24,6 +24,7 @@ export default function Threats() {
   const list = THREATS.filter((t) => scope === "all" || t.regions.includes(scope));
   const chosen = THREATS.find((t) => t.id === id);
   const selected = chosen && list.includes(chosen) ? chosen : list[0];
+  const countFor = (value) => (value === "all" ? THREATS.length : THREATS.filter((t) => t.regions.includes(value)).length);
   const SelectedIcon = Icons[selected.icon] ?? Icons.Warning;
 
   return (
@@ -54,9 +55,14 @@ export default function Threats() {
         {[["all", "All"], ["india", "India"], ["world", "Worldwide"]].map(([value, label]) => (
           <button key={value} className="btn btn-ghost btn-sm" aria-pressed={scope === value} onClick={() => setScope(value)}>
             {label}
+            <span className="count">{countFor(value)}</span>
           </button>
         ))}
       </div>
+      <p className="fine-print" role="status">
+        Showing {list.length} of {THREATS.length} threat files
+        {scope === "india" ? " seen in India" : scope === "world" ? " seen worldwide" : ""}.
+      </p>
 
       <div className="threat-layout">
         <ul className="threat-list" aria-label="Threat files">
