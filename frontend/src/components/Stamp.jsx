@@ -11,7 +11,7 @@ export default function Stamp({ phishing }) {
       transition={reduce ? { duration: 0.15 } : { type: "spring", stiffness: 520, damping: 22 }}
       aria-hidden="true"
     >
-      {phishing ? "Phishing" : "Safe"}
+      {phishing ? "Phishing detected" : "Verified safe"}
     </motion.div>
   );
 }

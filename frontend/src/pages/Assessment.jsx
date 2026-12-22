@@ -1,11 +1,16 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ShieldCheck, ShieldWarning } from "../icons.js";
-import CaseFile from "../components/CaseFile.jsx";
+import { Crosshair, ShieldCheck, ShieldWarning } from "../icons.js";
+import { copyFor } from "../copy.js";
+import { useTheme } from "../theme.js";
 import CountUp from "../components/CountUp.jsx";
+import Panel from "../components/Panel.jsx";
+import SimWindow from "../components/SimWindow.jsx";
 
 export default function Assessment() {
   const { type } = useParams();
+  const { theme } = useTheme();
+  const words = copyFor(theme);
   const key = type === "post" ? "post" : "pre";
   const [scenario, setScenario] = useState(null);
   const [status, setStatus] = useState(null);
@@ -53,18 +58,17 @@ export default function Assessment() {
       .finally(() => setBusy(false));
   };
 
+  const title = key === "post" ? "Post-test" : "Pre-test";
+
   return (
     <div className="assess">
-      <h1>{key === "post" ? "Post-test" : "Pre-test"}</h1>
-      <p className="assess-note">
-        <span>Assessment mode: no feedback and no points until the end.</span>
-      </p>
+      <h1>{title}</h1>
+      <p className="assess-note">Assessment mode: no feedback and no points until the end.</p>
 
       {error && <p className="error" role="alert">{error}</p>}
 
       {status && !scenario && !error && (
-        <section className="panel">
-          <h2>Test complete</h2>
+        <Panel title="Test complete" icon={Crosshair}>
           <p className="score-big">
             <CountUp value={status.score} /> of {status.total}
           </p>
@@ -74,29 +78,25 @@ export default function Assessment() {
               : "Thank you. Your answers help show whether the game improves how people spot scams."}
           </p>
           <Link className="btn" to="/">Back to the game</Link>
-        </section>
+        </Panel>
       )}
 
       {status && scenario && (
-        <>
-          <p className="assess-note" role="status">
-            <span>
-              Question <strong>{status.answered + 1}</strong> of {status.total}
-            </span>
-          </p>
-          <CaseFile scenario={scenario} />
+        <Panel title={`${title} // Question ${status.answered + 1} of ${status.total}`} icon={Crosshair}>
+          <p className="sim-label" role="status">{words.sim}</p>
+          <SimWindow scenario={scenario} />
           <p className="prompt">Is this message phishing or safe?</p>
           <div className="verdict-actions" role="group" aria-label="Your verdict">
             <button className="btn btn-danger btn-lg" aria-disabled={busy} onClick={() => submit(true)}>
               <ShieldWarning weight="fill" aria-hidden="true" />
-              Phishing
+              <span>{words.phish.main}</span>
             </button>
             <button className="btn btn-safe btn-lg" aria-disabled={busy} onClick={() => submit(false)}>
               <ShieldCheck weight="fill" aria-hidden="true" />
-              Safe
+              <span>{words.safe.main}</span>
             </button>
           </div>
-        </>
+        </Panel>
       )}
     </div>
   );

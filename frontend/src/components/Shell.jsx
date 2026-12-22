@@ -1,14 +1,20 @@
 import { NavLink, Outlet } from "react-router-dom";
 import { BookOpenText, ChartBar, GameController, IdentificationCard, SignOut, SpeakerHigh, SpeakerSlash } from "../icons.js";
+import { PROJECT_INFO } from "../config.js";
+import { copyFor } from "../copy.js";
 import { rankFor } from "../game.js";
 import { useGame } from "../gameContext.js";
+import { useTheme } from "../theme.js";
 import Brand from "./Brand.jsx";
 import RankEmblem from "./RankEmblem.jsx";
+import ThemeToggle from "./ThemeToggle.jsx";
 
 const tabClass = ({ isActive }) => (isActive ? "tab is-active" : "tab");
 
 export default function Shell({ user, onLogout }) {
   const { stats, soundOn, toggleSound } = useGame();
+  const { theme } = useTheme();
+  const words = copyFor(theme).nav;
   const rank = rankFor(stats.points);
 
   const logout = () => {
@@ -22,20 +28,20 @@ export default function Shell({ user, onLogout }) {
         <nav className="tabs" aria-label="Main">
           <NavLink to="/" end className={tabClass}>
             <GameController weight="fill" aria-hidden="true" />
-            <span>Play</span>
+            <span>{words.play}</span>
           </NavLink>
           <NavLink to="/threats" className={tabClass}>
             <BookOpenText weight="fill" aria-hidden="true" />
-            <span>Threat files</span>
+            <span>{words.threats}</span>
           </NavLink>
           <NavLink to="/agent" className={tabClass}>
             <IdentificationCard weight="fill" aria-hidden="true" />
-            <span>Agent</span>
+            <span>{words.agent}</span>
           </NavLink>
           {user.role === "INSTRUCTOR" && (
             <NavLink to="/instructor" className={tabClass}>
               <ChartBar weight="fill" aria-hidden="true" />
-              <span>Dashboard</span>
+              <span>{words.dash}</span>
             </NavLink>
           )}
         </nav>
@@ -49,16 +55,22 @@ export default function Shell({ user, onLogout }) {
           >
             {soundOn ? <SpeakerHigh weight="fill" aria-hidden="true" /> : <SpeakerSlash weight="fill" aria-hidden="true" />}
           </button>
+          <ThemeToggle />
           <NavLink to="/agent" className="agent-chip" aria-label={`${user.username}, ${rank.name}`}>
-            <RankEmblem index={rank.index} size={28} />
+            <RankEmblem index={rank.index} size={26} />
             <span className="agent-name">{user.username}</span>
           </NavLink>
           <button className="btn btn-ghost btn-sm" onClick={logout}>
             <SignOut weight="bold" aria-hidden="true" />
-            <span className="btn-label">Log out</span>
+            <span className="btn-label">{words.logout}</span>
           </button>
         </div>
       </header>
+      {theme === "light" && (
+        <p className="project-strip">
+          Student: {PROJECT_INFO.student} | {PROJECT_INFO.batch} | Guide: {PROJECT_INFO.guide} | Academic year: {PROJECT_INFO.year}
+        </p>
+      )}
       <main className="page">
         <Outlet />
       </main>

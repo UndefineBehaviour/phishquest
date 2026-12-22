@@ -1,0 +1,241 @@
+/* Two themes on one set of tokens.
+   dark  = "cyber defense client": neon cyan on deep navy, chamfered HUD frames.
+   light = "blueprint desk": ink lines on cream paper, one orange accent.
+   Written to follow the reference images the student supplied, so uppercase
+   labels, glows and brackets are deliberate here. */
+
+:root, :root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #050a10;
+  --bg-2: #08121c;
+  --panel: #0a1622;
+  --panel-2: #0f2233;
+  --line: #173a52;
+  --line-strong: #2a6f94;
+  --control-line: #3d8fb3;
+  --ink: #d9edf7;
+  --muted: #86a9bd;
+
+  --accent: #3fd8ff;
+  --on-accent: #02121a;
+  --accent-2: #38f29a;
+  --danger: #ff5272;
+  --safe: #38f29a;
+  --warn: #ffb830;
+
+  --bubble-in: #12263a;
+  --bubble-out: #0f3d4d;
+  --sim-bg: #0a1119;
+  --sim-chrome: #131c27;
+  --sim-page: #0e1620;
+  --dot-1: #ff5f57;
+  --dot-2: #febc2e;
+  --dot-3: #28c840;
+  --stamp-bad: #ff5272;
+  --stamp-good: #38f29a;
+
+  --bronze: #d29a5b;
+  --bronze-edge: #8a5a2b;
+  --silver: #c9d3d8;
+  --silver-edge: #8795a0;
+  --gold: #ffb830;
+  --gold-edge: #b57f10;
+
+  --font-display: "Rajdhani", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Rajdhani", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "Cascadia Mono", Consolas, monospace;
+  --base-size: 1.0625rem;
+  --radius: 4px;
+  --track: 0.08em;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f3f1e9;
+  --bg-2: #ece9df;
+  --panel: #faf8f1;
+  --panel-2: #efece1;
+  --line: #1b1b1b;
+  --line-strong: #1b1b1b;
+  --line-soft: #c4c0b2;
+  --control-line: #1b1b1b;
+  --ink: #171717;
+  --muted: #58554c;
+
+  --accent: #c4400c;
+  --on-accent: #ffffff;
+  --accent-2: #171717;
+  --danger: #b3261e;
+  --safe: #1d7a4b;
+  --warn: #b45309;
+
+  --bubble-in: #e9e5d8;
+  --bubble-out: #f6d9c9;
+  --sim-bg: #fdfcf8;
+  --sim-chrome: #f3f1e9;
+  --sim-page: #ffffff;
+  --dot-1: transparent;
+  --dot-2: transparent;
+  --dot-3: transparent;
+  --stamp-bad: #c4400c;
+  --stamp-good: #1d7a4b;
+
+  --bronze: #c98a4b;
+  --bronze-edge: #1b1b1b;
+  --silver: #d6d2c4;
+  --silver-edge: #1b1b1b;
+  --gold: #e8a33a;
+  --gold-edge: #1b1b1b;
+
+  --font-display: "Archivo Variable", "Archivo", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Archivo Variable", "Archivo", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "Cascadia Mono", Consolas, monospace;
+  --base-size: 1rem;
+  --radius: 0px;
+  --track: 0.04em;
+}
+
+:root {
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 1rem;
+  --s-4: 1.5rem;
+  --s-5: 2rem;
+  --s-6: 3rem;
+  --cut: 16px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { background: var(--bg); }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: var(--base-size);
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg);
+}
+:root[data-theme="dark"] body {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--accent) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 5%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-attachment: fixed;
+}
+
+h1, h2, h3 { margin: 0; font-family: var(--font-display); line-height: 1.15; color: var(--ink); text-wrap: balance; overflow-wrap: break-word; }
+h1 { font-size: clamp(1.5rem, 3.2vw, 2.1rem); }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1.05rem; }
+:root[data-theme="dark"] :is(h1, h2, h3) { font-weight: 700; text-transform: uppercase; letter-spacing: var(--track); }
+:root[data-theme="light"] :is(h1, h2, h3) { font-weight: 800; text-transform: uppercase; }
+p { margin: 0 0 var(--s-2); }
+a { color: var(--accent); text-underline-offset: 0.2em; }
+.muted { color: var(--muted); }
+.error { color: var(--danger); }
+
+:where(a, button, input, select, [tabindex]):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Buttons. Dark: glowing outlines. Light: ink outlines, orange for the main action. */
+.btn {
+  --btn-c: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: 2.75rem;
+  padding: 0.45rem 1.2rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--track);
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: var(--radius);
+  transition-property: transform, box-shadow, background-color, color;
+  transition-duration: 120ms;
+  transition-timing-function: ease-out;
+}
+:root[data-theme="dark"] .btn {
+  color: var(--btn-c);
+  background: color-mix(in srgb, var(--btn-c) 10%, transparent);
+  border: 1px solid var(--btn-c);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--btn-c) 28%, transparent), inset 0 0 12px color-mix(in srgb, var(--btn-c) 10%, transparent);
+}
+:root[data-theme="light"] .btn {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--on-accent);
+  background: var(--accent);
+  border: 1px solid var(--accent);
+}
+.btn:not(:disabled):not([aria-disabled="true"]):active { transform: translateY(1px) scale(0.98); }
+.btn:disabled, .btn[aria-disabled="true"] { cursor: not-allowed; }
+.btn:disabled { opacity: 0.55; }
+@media (hover: hover) {
+  :root[data-theme="dark"] .btn:not(:disabled):not([aria-disabled="true"]):hover { background: color-mix(in srgb, var(--btn-c) 22%, transparent); }
+  :root[data-theme="light"] .btn:not(:disabled):not([aria-disabled="true"]):hover { background: var(--ink); border-color: var(--ink); }
+}
+.btn-danger { --btn-c: var(--danger); }
+.btn-safe { --btn-c: var(--accent-2); }
+.btn-ghost { --btn-c: var(--muted); }
+:root[data-theme="light"] .btn-danger,
+:root[data-theme="light"] .btn-ghost { color: var(--ink); background: transparent; border-color: var(--ink); }
+:root[data-theme="light"] .btn-ghost:disabled { color: var(--muted); border-color: var(--line-soft); opacity: 1; }
+:root[data-theme="light"] .btn-safe { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
+@media (hover: hover) {
+  :root[data-theme="light"] .btn-danger:not(:disabled):not([aria-disabled="true"]):hover,
+  :root[data-theme="light"] .btn-ghost:not(:disabled):not([aria-disabled="true"]):hover { background: var(--ink); color: var(--bg); }
+}
+.btn-sm { min-height: 2.5rem; padding: 0.3rem 0.9rem; font-size: 0.95rem; }
+.btn-lg { min-height: 3.25rem; padding-inline: 1.5rem; font-size: 1.1rem; }
+.icon-btn { width: 2.75rem; padding: 0; font-size: 1.3rem; }
+.icon-btn[aria-pressed="true"] { --btn-c: var(--accent); }
+
+.kbd {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.05rem 0.4rem;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  opacity: 0.8;
+}
+@media (hover: none) { .kbd { display: none; } }
+
+/* Filters: the selected one is clearly filled */
+.filters .btn[aria-pressed="true"] { --btn-c: var(--accent); }
+:root[data-theme="dark"] .filters .btn[aria-pressed="true"] { color: var(--on-accent); background: var(--accent); }
+:root[data-theme="light"] .filters .btn[aria-pressed="true"] { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
+.filters .count { padding: 0 0.45rem; font-size: 0.8rem; border: 1px solid currentColor; border-radius: 999px; }
+
+/* Forms */
+.field { display: grid; gap: var(--s-1); margin-bottom: var(--s-3); }
+.field label { font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: var(--track); color: var(--muted); }
+.field input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg-2);
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius);
+}
+:root[data-theme="light"] .field input { background: #ffffff; }
+.field input:focus-visible { border-color: var(--accent); outline-offset: 2px; }

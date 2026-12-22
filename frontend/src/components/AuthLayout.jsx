@@ -1,9 +1,13 @@
 import Brand from "./Brand.jsx";
+import ThemeToggle from "./ThemeToggle.jsx";
 
 // Title-screen layout shared by the sign-in and register pages.
 export default function AuthLayout({ children }) {
   return (
     <main className="auth-screen">
+      <div className="auth-theme">
+        <ThemeToggle />
+      </div>
       <section className="hero">
         <Brand large />
         <h1>

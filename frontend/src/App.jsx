@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import GameProvider from "./GameProvider.jsx";
+import ThemeProvider from "./ThemeProvider.jsx";
 import Shell from "./components/Shell.jsx";
 import Agent from "./pages/Agent.jsx";
 import Assessment from "./pages/Assessment.jsx";
@@ -24,29 +25,33 @@ export default function App() {
 
   const handleLogout = useCallback(() => setUser(null), []);
 
-  if (checking) return <p className="muted" style={{ padding: "2rem" }}>Loading...</p>;
-
   return (
-    <BrowserRouter>
-      <GameProvider key={user ? user.username : "guest"} user={user}>
-        <Routes>
-          <Route path="/login" element={user ? <Navigate to="/" /> : <Login onLogin={setUser} />} />
-          <Route path="/register" element={user ? <Navigate to="/" /> : <Register />} />
-          {user ? (
-            <Route element={<Shell user={user} onLogout={handleLogout} />}>
-              <Route path="/" element={<Play user={user} onLogout={handleLogout} />} />
-              <Route path="/threats" element={<Threats />} />
-              <Route path="/threats/:id" element={<Threats />} />
-              <Route path="/agent" element={<Agent user={user} />} />
-              <Route path="/assessment/:type" element={<Assessment />} />
-              <Route path="/instructor" element={user.role === "INSTRUCTOR" ? <Instructor /> : <Navigate to="/" />} />
-              <Route path="*" element={<Navigate to="/" />} />
-            </Route>
-          ) : (
-            <Route path="*" element={<Navigate to="/login" />} />
-          )}
-        </Routes>
-      </GameProvider>
-    </BrowserRouter>
+    <ThemeProvider>
+      {checking ? (
+        <p className="muted" style={{ padding: "2rem" }}>Loading...</p>
+      ) : (
+        <BrowserRouter>
+          <GameProvider key={user ? user.username : "guest"} user={user}>
+            <Routes>
+              <Route path="/login" element={user ? <Navigate to="/" /> : <Login onLogin={setUser} />} />
+              <Route path="/register" element={user ? <Navigate to="/" /> : <Register />} />
+              {user ? (
+                <Route element={<Shell user={user} onLogout={handleLogout} />}>
+                  <Route path="/" element={<Play user={user} onLogout={handleLogout} />} />
+                  <Route path="/threats" element={<Threats />} />
+                  <Route path="/threats/:id" element={<Threats />} />
+                  <Route path="/agent" element={<Agent user={user} />} />
+                  <Route path="/assessment/:type" element={<Assessment />} />
+                  <Route path="/instructor" element={user.role === "INSTRUCTOR" ? <Instructor /> : <Navigate to="/" />} />
+                  <Route path="*" element={<Navigate to="/" />} />
+                </Route>
+              ) : (
+                <Route path="*" element={<Navigate to="/login" />} />
+              )}
+            </Routes>
+          </GameProvider>
+        </BrowserRouter>
+      )}
+    </ThemeProvider>
   );
 }
