@@ -8,8 +8,6 @@ import { MISSION_SIZE } from "../game.js";
 import { useGame } from "../gameContext.js";
 import { useElapsed } from "../hooks.js";
 import { playCorrect, playLevelUp, playWrong } from "../sfx.js";
-import { useTheme } from "../theme.js";
-import BlueprintShield from "../components/BlueprintShield.jsx";
 import CaseHeader from "../components/CaseHeader.jsx";
 import CountUp from "../components/CountUp.jsx";
 import MissionSummary from "../components/MissionSummary.jsx";
@@ -29,8 +27,7 @@ const label = (w) => (w.extra ? `${w.main} // ${w.extra}` : w.main);
 
 export default function Play({ user, onLogout }) {
   const reduce = useReducedMotion();
-  const { theme } = useTheme();
-  const words = copyFor(theme);
+  const words = copyFor();
   const { stats, meta, mission, recordAnswer, resetMission } = useGame();
   const [scenario, setScenario] = useState(null);
   const [result, setResult] = useState(null);
@@ -273,19 +270,10 @@ export default function Play({ user, onLogout }) {
                 {!result ? (
                   <>
                     <p className="tip-head">{words.spot}</p>
-                    <ul className={theme === "light" ? "tips checklist" : "tips"} key={scenario.id}>
-                      {TIPS[scenario.type].map((t) =>
-                        theme === "light" ? (
-                          <li key={t}>
-                            <label>
-                              <input type="checkbox" />
-                              <span>{t}</span>
-                            </label>
-                          </li>
-                        ) : (
-                          <li key={t}>{t}</li>
-                        ),
-                      )}
+                    <ul className="tips" key={scenario.id}>
+                      {TIPS[scenario.type].map((t) => (
+                        <li key={t}>{t}</li>
+                      ))}
                     </ul>
                   </>
                 ) : (
@@ -320,7 +308,6 @@ export default function Play({ user, onLogout }) {
                     )}
                   </motion.div>
                 )}
-                {theme === "light" && !result && <BlueprintShield />}
               </section>
 
               <section className="box">

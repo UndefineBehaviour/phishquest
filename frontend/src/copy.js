@@ -47,21 +47,7 @@ const DARK = {
   sub: "// Cyber defense client v2.5",
 };
 
-const LIGHT = {
-  sandbox: (type, id) => `Scenario simulation // Case #${id}`,
-  sim: "Status: simulated",
-  deck: "Decision: safe or phish?",
-  objective: "Task",
-  analysis: "Inspection checklist",
-  spot: "Check before you decide:",
-  progress: "Mission progress",
-  flags: "Red flags found:",
-  phish: { main: "Report as phishing", extra: "" },
-  safe: { main: "Confirm safe entry", extra: "" },
-  nav: { play: "Play", threats: "Threat files", agent: "Agent", dash: "Instructor analytics", logout: "Log out" },
-  sub: "Cybersecurity awareness game",
-};
-
-export function copyFor(theme) {
-  return theme === "light" ? LIGHT : DARK;
+// Both themes use the same words.
+export function copyFor() {
+  return DARK;
 }

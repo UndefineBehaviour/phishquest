@@ -13,7 +13,8 @@ import { readTheme } from './theme.js'
 import App from './App.jsx'
 
 // Set the theme before the first paint so there is no flash.
-document.documentElement.dataset.theme = readTheme()
+document.documentElement.dataset.theme = 'dark' // one design for both modes
+document.documentElement.dataset.mode = readTheme() // only the colours change
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

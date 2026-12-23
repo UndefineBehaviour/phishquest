@@ -1,6 +1,5 @@
 import { NavLink, Outlet } from "react-router-dom";
 import { BookOpenText, ChartBar, GameController, IdentificationCard, SignOut, SpeakerHigh, SpeakerSlash } from "../icons.js";
-import { PROJECT_INFO } from "../config.js";
 import { copyFor } from "../copy.js";
 import { rankFor } from "../game.js";
 import { useGame } from "../gameContext.js";
@@ -66,11 +65,7 @@ export default function Shell({ user, onLogout }) {
           </button>
         </div>
       </header>
-      {theme === "light" && (
-        <p className="project-strip">
-          Student: {PROJECT_INFO.student} | {PROJECT_INFO.batch} | Guide: {PROJECT_INFO.guide} | Academic year: {PROJECT_INFO.year}
-        </p>
-      )}
+        
       <main className="page">
         <Outlet />
       </main>
