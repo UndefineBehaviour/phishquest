@@ -60,7 +60,9 @@ public class ScenarioService {
 
     @Transactional
     public Optional<AnswerResult> evaluate(AnswerRequest req, String username) {
-        return repo.findById(req.scenarioId()).map(s -> {
+        return repo.findById(req.scenarioId())
+        .filter(s -> s.getPool() == null || "PLAY".equals(s.getPool()))
+        .map(s -> {
             boolean correct = s.isPhishing() == req.phishing();
             int points = correct ? 10 * s.getDifficulty() : 0;
 
