@@ -55,7 +55,17 @@ public class ScenarioService {
         // shortcut: if nothing is unseen at this level the player repeats one; fixed by writing more scenarios
         List<Scenario> pool = !unseen.isEmpty() ? unseen : (!atLevel.isEmpty() ? atLevel : playable);
         if (pool.isEmpty()) return Optional.empty();
-        return Optional.of(ScenarioDto.from(pool.get(random.nextInt(pool.size()))));
+        return Optional.of(ScenarioDto.from(pick(pool, attempts.missedTypes(username), random)));
+    }
+
+    // shortcut: counts all past misses; use only recent attempts if old mistakes dominate
+    static Scenario pick(List<Scenario> pool, List<String> missed, Random random) {
+        if (!missed.isEmpty() && random.nextBoolean()) {
+            String type = missed.get(random.nextInt(missed.size()));
+            List<Scenario> weak = pool.stream().filter(s -> type.equals(s.getType())).toList();
+            if (!weak.isEmpty()) pool = weak;
+        }
+        return pool.get(random.nextInt(pool.size()));
     }
 
     @Transactional
