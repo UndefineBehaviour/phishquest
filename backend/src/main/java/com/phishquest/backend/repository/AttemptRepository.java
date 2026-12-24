@@ -28,4 +28,14 @@ public interface AttemptRepository extends JpaRepository<Attempt, Long> {
     List<String> missedTypes(@Param("username") String username);
 
     List<Attempt> findTop5ByUserAndAnsweredAtAfterOrderByAnsweredAtDesc(AppUser user, LocalDateTime since);
+
+    interface LeaderRow {
+        String getUsername();
+        long getPoints();
+    }
+
+    @Query("select a.user.username as username, sum(a.points) as points from Attempt a "
+         + "where a.user.role = 'PLAYER' group by a.user.username "
+         + "order by sum(a.points) desc, a.user.username limit 10")
+    List<LeaderRow> topPlayers();
 }

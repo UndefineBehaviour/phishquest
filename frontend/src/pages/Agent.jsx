@@ -17,6 +17,15 @@ export default function Agent({ user }) {
   const { stats, meta } = useGame();
   const [tests, setTests] = useState(null);
 
+  const [leaders, setLeaders] = useState([]);
+
+  useEffect(() => {
+    fetch("/api/leaderboard")
+      .then((res) => (res.ok ? res.json() : []))
+      .then(setLeaders)
+      .catch(() => {});
+  }, []);
+
   useEffect(() => {
     let alive = true;
     fetch("/api/assessment/status")
@@ -52,6 +61,28 @@ export default function Agent({ user }) {
         <div className="stat-tile"><p className="big">{stats.points}</p><p className="label">XP</p></div>
         <div className="stat-tile"><p className="big">{meta.best}</p><p className="label">Best streak</p></div>
       </div>
+
+      <h2>Leaderboard</h2>
+      {leaders.length === 0 ? (
+        <p className="muted">No scores to show yet.</p>
+      ) : (
+        <div className="table-wrap">
+          <table className="table">
+            <thead>
+              <tr><th>Rank</th><th>Agent</th><th>XP</th></tr>
+            </thead>
+            <tbody>
+              {leaders.map((l, i) => (
+                <tr key={l.username}>
+                  <td>{i + 1}</td>
+                  <td>{l.username}{l.username === user.username && " (you)"}</td>
+                  <td>{l.points}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
 
       <h2>Badges</h2>
       <ul className="badges">

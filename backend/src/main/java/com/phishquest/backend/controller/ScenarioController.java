@@ -6,6 +6,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
+import com.phishquest.backend.repository.AttemptRepository;
+import java.util.List;
+
 @RestController
 @RequestMapping("/api")
 public class ScenarioController {
@@ -33,5 +36,10 @@ public class ScenarioController {
     @GetMapping("/stats/me")
     public StatsDto myStats(Authentication auth) {
         return service.stats(auth.getName());
+    }
+
+    @GetMapping("/leaderboard")
+    public List<AttemptRepository.LeaderRow> leaderboard() {
+        return service.leaderboard();
     }
 }

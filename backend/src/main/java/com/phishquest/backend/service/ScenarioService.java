@@ -161,4 +161,8 @@ public class ScenarioService {
 
     private static boolean blank(String s) { return s == null || s.isBlank(); }
     private static boolean over(String s, int max) { return s != null && s.length() > max; }
+
+    public List<AttemptRepository.LeaderRow> leaderboard() {
+        return attempts.topPlayers();
+    }
 }
