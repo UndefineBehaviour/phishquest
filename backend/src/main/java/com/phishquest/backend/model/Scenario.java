@@ -42,6 +42,11 @@ public class Scenario {
     @Column(length = 10)
     private String pool = "PLAY";
 
+    private Boolean retired; // null (old rows) means active
+
+    public boolean isRetired() { return Boolean.TRUE.equals(retired); }
+    public void setRetired(boolean retired) { this.retired = retired; }
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public String getType() { return type; }

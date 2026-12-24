@@ -221,3 +221,6 @@ a { color: var(--accent); text-underline-offset: 0.2em; }
 :root[data-mode="light"] :is(.brand-word, .brand-word span) { color: var(--ink); }
 :root[data-mode="light"] .btn-safe { --btn-c: var(--accent); color: var(--on-accent) !important; background: var(--accent) !important; }
 :root[data-mode="light"] .seg-fill { background: var(--ink); }
+/* Dropdowns and multi-line boxes (scenario editor) */
+.field select, .field textarea { width: 100%; padding: 0.6rem 0.8rem; font: inherit; color: var(--ink); background: var(--bg-2); border: 1px solid var(--control-line); border-radius: 4px; }
+.field textarea { resize: vertical; }

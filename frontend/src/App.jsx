@@ -9,6 +9,7 @@ import Instructor from "./pages/Instructor.jsx";
 import Login from "./pages/Login.jsx";
 import Play from "./pages/Play.jsx";
 import Register from "./pages/Register.jsx";
+import Scenarios from "./pages/Scenarios.jsx";
 import Threats from "./pages/Threats.jsx";
 
 export default function App() {
@@ -43,6 +44,7 @@ export default function App() {
                   <Route path="/agent" element={<Agent user={user} />} />
                   <Route path="/assessment/:type" element={<Assessment />} />
                   <Route path="/instructor" element={user.role === "INSTRUCTOR" ? <Instructor /> : <Navigate to="/" />} />
+                  <Route path="/scenarios" element={user.role === "INSTRUCTOR" ? <Scenarios /> : <Navigate to="/" />} />
                   <Route path="*" element={<Navigate to="/" />} />
                 </Route>
               ) : (

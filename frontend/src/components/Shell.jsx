@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from "react-router-dom";
-import { BookOpenText, ChartBar, GameController, IdentificationCard, SignOut, SpeakerHigh, SpeakerSlash } from "../icons.js";
+import { BookOpenText, ChartBar, GameController, IdentificationCard, ListChecks, SignOut, SpeakerHigh, SpeakerSlash } from "../icons.js";
 import { copyFor } from "../copy.js";
 import { rankFor } from "../game.js";
 import { useGame } from "../gameContext.js";
@@ -37,6 +37,12 @@ export default function Shell({ user, onLogout }) {
             <IdentificationCard weight="fill" aria-hidden="true" />
             <span>{words.agent}</span>
           </NavLink>
+          {user.role === "INSTRUCTOR" && (
+            <NavLink to="/scenarios" className={tabClass}>
+              <ListChecks weight="fill" aria-hidden="true" />
+              <span>Scenarios</span>
+            </NavLink>
+          )}
           {user.role === "INSTRUCTOR" && (
             <NavLink to="/instructor" className={tabClass}>
               <ChartBar weight="fill" aria-hidden="true" />

@@ -60,9 +60,10 @@ public class ScenarioService {
 
     @Transactional
     public Optional<AnswerResult> evaluate(AnswerRequest req, String username) {
+        // only active game cases: never test questions or retired ones
         return repo.findById(req.scenarioId())
-        .filter(s -> s.getPool() == null || "PLAY".equals(s.getPool()))
-        .map(s -> {
+                .filter(s -> (s.getPool() == null || "PLAY".equals(s.getPool())) && !s.isRetired())
+                .map(s -> {
             boolean correct = s.isPhishing() == req.phishing();
             int points = correct ? 10 * s.getDifficulty() : 0;
 
@@ -134,7 +135,7 @@ public class ScenarioService {
         return Map.of("added", added, "skipped", skipped);
     }
 
-    private static String check(ScenarioImport i) {
+    static String check(ScenarioImport i) {
         String name = String.valueOf(i.title());
         if (i.type() == null || !TYPES.contains(i.type())) return name + ": type must be EMAIL, SMS, LOGIN_PAGE or CHAT";
         if (i.difficulty() < 1 || i.difficulty() > 3) return name + ": difficulty must be 1, 2 or 3";
