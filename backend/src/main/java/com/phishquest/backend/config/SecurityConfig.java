@@ -26,7 +26,8 @@ public class SecurityConfig {
                 .requestMatchers("/api/auth/register", "/api/auth/login").permitAll()
                 
                 .requestMatchers("/api/instructor/**").hasRole("INSTRUCTOR")
-                .anyRequest().authenticated())
+                .requestMatchers("/api/**").authenticated()
+                .anyRequest().permitAll())   // the React files; all data is under /api
             .formLogin(form -> form
                 .loginProcessingUrl("/api/auth/login")
                 .successHandler((req, res, auth) -> res.setStatus(HttpServletResponse.SC_OK))
