@@ -68,6 +68,9 @@ public class AssessmentService {
     }
 
     private void requireUnlocked(String username, String type) {
+        if (users.findByUsername(username).orElseThrow().getParticipantCode() == null) {
+            throw new IllegalStateException("Consent required");
+        }
         if (type.equals("POST") && !status(username, "PRE").done()) {
             throw new IllegalStateException("Take the pre-test first");
         }

@@ -69,7 +69,7 @@ public class DashboardService {
                 .toList();
 
         Map<String, List<AssessmentAnswer>> perUser = tests.stream()
-                .collect(Collectors.groupingBy(a -> a.getUser().getUsername(), TreeMap::new, Collectors.toList()));
+                .collect(Collectors.groupingBy(a -> a.getUser().getParticipantCode(), TreeMap::new, Collectors.toList()));
 
         List<DashboardDto.ParticipantResult> participants = perUser.entrySet().stream().map(e -> {
             List<AssessmentAnswer> pre = e.getValue().stream().filter(a -> "PRE".equals(a.getTestType())).toList();
@@ -93,7 +93,7 @@ public class DashboardService {
 
         List<DashboardDto.CategoryChange> change = CATEGORIES.stream().map(c -> {
             List<AssessmentAnswer> mine = tests.stream()
-                    .filter(a -> done.contains(a.getUser().getUsername()) && c.equals(a.getScenario().getType()))
+                    .filter(a -> done.contains(a.getUser().getParticipantCode()) && c.equals(a.getScenario().getType()))
                     .toList();
             long preN = mine.stream().filter(a -> "PRE".equals(a.getTestType())).count();
             long preOk = mine.stream().filter(a -> "PRE".equals(a.getTestType()) && a.isCorrect()).count();
