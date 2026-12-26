@@ -24,8 +24,7 @@ public interface AttemptRepository extends JpaRepository<Attempt, Long> {
     @Query("select a from Attempt a join fetch a.user join fetch a.scenario")
     List<Attempt> findAllForDashboard();
 
-    @Query("select a.scenario.type from Attempt a where a.user.username = :username and a.correct = false")
-    List<String> missedTypes(@Param("username") String username);
+    List<Attempt> findTop20ByUserUsernameOrderByIdDesc(String username);
 
     List<Attempt> findTop5ByUserAndAnsweredAtAfterOrderByAnsweredAtDesc(AppUser user, LocalDateTime since);
 

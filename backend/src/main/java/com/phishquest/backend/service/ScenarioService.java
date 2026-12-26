@@ -44,6 +44,16 @@ public class ScenarioService {
         return Math.max(1, u.getCurrentLevel());
     }
 
+        @Transactional(readOnly = true)
+    public StatsDto stats(String username) {
+        int level = users.findByUsername(username).map(ScenarioService::levelOf).orElse(1);
+        return new StatsDto(
+                attempts.countByUserUsername(username),
+                attempts.countByUserUsernameAndCorrectTrue(username),
+                attempts.totalPoints(username),
+                level);
+    }
+
     @Transactional(readOnly = true)
     public Optional<ScenarioDto> nextScenario(String username) {
         AppUser user = users.findByUsername(username).orElseThrow();
@@ -55,10 +65,13 @@ public class ScenarioService {
         // shortcut: if nothing is unseen at this level the player repeats one; fixed by writing more scenarios
         List<Scenario> pool = !unseen.isEmpty() ? unseen : (!atLevel.isEmpty() ? atLevel : playable);
         if (pool.isEmpty()) return Optional.empty();
-        return Optional.of(ScenarioDto.from(pick(pool, attempts.missedTypes(username), random)));
+        List<String> missed = attempts.findTop20ByUserUsernameOrderByIdDesc(username).stream()
+                .filter(a -> !a.isCorrect())
+                .map(a -> a.getScenario().getType())
+                .toList();
+        return Optional.of(ScenarioDto.from(pick(pool, missed, random)));
     }
 
-    // shortcut: counts all past misses; use only recent attempts if old mistakes dominate
     static Scenario pick(List<Scenario> pool, List<String> missed, Random random) {
         if (!missed.isEmpty() && random.nextBoolean()) {
             String type = missed.get(random.nextInt(missed.size()));
@@ -109,15 +122,7 @@ public class ScenarioService {
         return newLevel;
     }
 
-    @Transactional(readOnly = true)
-    public StatsDto stats(String username) {
-        int level = users.findByUsername(username).map(ScenarioService::levelOf).orElse(1);
-        return new StatsDto(
-                attempts.countByUserUsername(username),
-                attempts.countByUserUsernameAndCorrectTrue(username),
-                attempts.totalPoints(username),
-                level);
-    }
+    
 
     @Transactional
     public Map<String, Integer> importScenarios(List<ScenarioImport> items) {
