@@ -11,6 +11,7 @@ import './styles/layout.css'
 import './styles/pages.css'
 import { readTheme } from './theme.js'
 import App from './App.jsx'
+import './csrf.js'
 
 // Set the theme before the first paint so there is no flash.
 document.documentElement.dataset.theme = 'dark' // one design for both modes
