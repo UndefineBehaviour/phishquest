@@ -65,7 +65,7 @@ public class DashboardService {
         long preTotal = scenarios.countByPool("PRE");
         long postTotal = scenarios.countByPool("POST");
         List<AssessmentAnswer> tests = assessment.findAllForDashboard().stream()
-                .filter(a -> "PLAYER".equals(a.getUser().getRole()))
+                                .filter(a -> "PLAYER".equals(a.getUser().getRole()) && a.getUser().getParticipantCode() != null)
                 .toList();
 
         Map<String, List<AssessmentAnswer>> perUser = tests.stream()

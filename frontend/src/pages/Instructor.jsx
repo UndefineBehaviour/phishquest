@@ -32,7 +32,7 @@ function buildCsv(data) {
   add("Most missed scenario", "Category", "Attempts", "Misses", "Miss rate %");
   data.mostMissed.forEach((m) => add(m.title, NAMES[m.category], m.attempts, m.misses, pct(m.misses, m.attempts)));
   add();
-  add("Player", "Pre-test answered", "Pre-test correct", "Post-test answered", "Post-test correct");
+  add("Participant code", "Pre-test answered", "Pre-test correct", "Post-test answered", "Post-test correct");
   data.participants.forEach((p) => add(p.username, p.preAnswered, p.preCorrect, p.postAnswered, p.postCorrect));
   return "\uFEFF" + rows.join("\n");
 }
@@ -172,7 +172,7 @@ export default function Instructor() {
             {data.participants.length > 0 && (
               <div className="table-wrap">
                 <table className="table">
-                  <thead><tr><th>Player</th><th>Pre-test</th><th>Post-test</th></tr></thead>
+                  <thead><tr><th>Participant code</th><th>Pre-test</th><th>Post-test</th></tr></thead>
                   <tbody>
                     {data.participants.map((p) => (
                       <tr key={p.username}>

@@ -62,9 +62,17 @@ public class AssessmentService {
         return status(username, type);
     }
 
+    @Transactional
+    public void consent(String username) {
+        users.findByUsername(username).orElseThrow().consent();
+    }
+
     private void requireUnlocked(String username, String type) {
         if (type.equals("POST") && !status(username, "PRE").done()) {
             throw new IllegalStateException("Take the pre-test first");
+        }
+        if (users.findByUsername(username).orElseThrow().getParticipantCode() == null) {
+            throw new IllegalStateException("Consent required");
         }
     }
 }

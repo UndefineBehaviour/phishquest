@@ -38,6 +38,11 @@ public class AssessmentController {
         return service.answer(auth.getName(), testType(type), req);
     }
 
+    @PostMapping("/consent")
+    public void consent(Authentication auth) {
+        service.consent(auth.getName());
+    }
+
     private static String testType(String t) {
         String u = t.toUpperCase();
         if (!u.equals("PRE") && !u.equals("POST")) throw new IllegalArgumentException("Unknown test");

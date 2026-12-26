@@ -65,7 +65,17 @@ export default function Assessment() {
       <h1>{title}</h1>
       <p className="assess-note">Assessment mode: no feedback and no points until the end.</p>
 
-      {error && <p className="error" role="alert">{error}</p>}
+      {error === "Consent required" ? (
+        <Panel title="Before you start" icon={Crosshair}>
+          <p>The pre-test and post-test are part of a student research project. Taking part is voluntary, and you can play the game without them.</p>
+          <p>The instructor sees your results under a random code, not your username. The database still links that code to your account.</p>
+          <button className="btn" onClick={() => fetch("/api/assessment/consent", { method: "POST" }).then(refresh)}>
+            I agree to take part
+          </button>
+        </Panel>
+      ) : (
+        error && <p className="error" role="alert">{error}</p>
+      )}
 
       {status && !scenario && !error && (
         <Panel title="Test complete" icon={Crosshair}>
