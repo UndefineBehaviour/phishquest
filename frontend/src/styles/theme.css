@@ -230,3 +230,7 @@ a { color: var(--accent); text-underline-offset: 0.2em; }
 
 .compare { display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); margin-bottom: var(--s-4); }
 .compare .btn { width: 100%; margin-top: var(--s-3); }
+
+.actions { list-style: none; padding: 0; }
+.actions li { margin-bottom: var(--s-3); }
+.actions label { display: flex; gap: var(--s-3); align-items: center; cursor: pointer; }

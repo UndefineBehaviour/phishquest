@@ -12,6 +12,7 @@ import Register from "./pages/Register.jsx";
 import Scenarios from "./pages/Scenarios.jsx";
 import Threats from "./pages/Threats.jsx";
 import Compare from "./pages/Compare.jsx";
+import Respond from "./pages/Respond.jsx";
 
 export default function App() {
   const [user, setUser] = useState(null);
@@ -45,6 +46,7 @@ export default function App() {
                   <Route path="/threats/:id" element={<Threats />} />
                   <Route path="/compare" element={<Compare />} />
                   <Route path="/agent" element={<Agent user={user} />} />
+                  <Route path="/respond" element={<Respond />} />
                   <Route path="/assessment/:type" element={<Assessment />} />
                   <Route path="/instructor" element={user.role === "INSTRUCTOR" ? <Instructor /> : <Navigate to="/" />} />
                   <Route path="/scenarios" element={user.role === "INSTRUCTOR" ? <Scenarios /> : <Navigate to="/" />} />
