@@ -1,4 +1,5 @@
 import { ArrowClockwise, CaretLeft, CaretRight, Crosshair, DotsThreeVertical, Eye, Globe, LockSimple, LockSimpleOpen, Plus, X } from "../icons.js";
+import EmailBody from "./EmailBody.jsx";
 
 function Dots() {
   return (
@@ -46,20 +47,6 @@ function BrowserChrome({ url }) {
         <DotsThreeVertical weight="bold" aria-hidden="true" />
       </div>
     </>
-  );
-}
-
-function EmailBody({ s }) {
-  return (
-    <div className="sim-page">
-      <dl className="meta">
-        <dt>From</dt>
-        <dd>{s.sender}</dd>
-        <dt>Subject</dt>
-        <dd>{s.subject}</dd>
-      </dl>
-      <p className="message-text">{s.content}</p>
-    </div>
   );
 }
 
@@ -135,7 +122,7 @@ export default function SimWindow({ scenario, ref, children }) {
       break;
     default:
       chrome = <SimpleChrome title="Inbox" />;
-      body = <EmailBody s={scenario} />;
+      body = <EmailBody key={scenario.id} s={scenario} />;
   }
   return (
     <div className={`sim sim-${scenario.type.toLowerCase()}`} role="region" aria-label="Simulated message" ref={ref} tabIndex={-1}>

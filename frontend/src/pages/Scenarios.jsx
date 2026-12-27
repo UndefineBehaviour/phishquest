@@ -5,7 +5,7 @@ import { ListChecks } from "../icons.js";
 const API = "/api/instructor/scenarios";
 const TYPES = { EMAIL: "Phishing email", SMS: "SMS / UPI scam", LOGIN_PAGE: "Fake login page", CHAT: "Chat" };
 const HINTS = {
-  EMAIL: "The email body.",
+  EMAIL: "The email body. Optional: [link text](real address), and lines starting Reply-To: or Attachment:",
   SMS: "The message text.",
   LOGIN_PAGE: "First line: page heading. Each next line: one form field.",
   CHAT: 'One message per line, starting with "Them:" or "You:".',
