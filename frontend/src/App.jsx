@@ -11,6 +11,7 @@ import Play from "./pages/Play.jsx";
 import Register from "./pages/Register.jsx";
 import Scenarios from "./pages/Scenarios.jsx";
 import Threats from "./pages/Threats.jsx";
+import Compare from "./pages/Compare.jsx";
 
 export default function App() {
   const [user, setUser] = useState(null);
@@ -34,6 +35,7 @@ export default function App() {
         <BrowserRouter>
           <GameProvider key={user ? user.username : "guest"} user={user}>
             <Routes>
+              
               <Route path="/login" element={user ? <Navigate to="/" /> : <Login onLogin={setUser} />} />
               <Route path="/register" element={user ? <Navigate to="/" /> : <Register />} />
               {user ? (
@@ -41,6 +43,7 @@ export default function App() {
                   <Route path="/" element={<Play user={user} onLogout={handleLogout} />} />
                   <Route path="/threats" element={<Threats />} />
                   <Route path="/threats/:id" element={<Threats />} />
+                  <Route path="/compare" element={<Compare />} />
                   <Route path="/agent" element={<Agent user={user} />} />
                   <Route path="/assessment/:type" element={<Assessment />} />
                   <Route path="/instructor" element={user.role === "INSTRUCTOR" ? <Instructor /> : <Navigate to="/" />} />

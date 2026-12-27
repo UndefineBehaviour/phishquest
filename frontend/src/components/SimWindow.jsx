@@ -89,9 +89,9 @@ function LoginBody({ s }) {
           const secret = /password|pin/i.test(label);
           return (
             <div className="field" key={label}>
-              <label htmlFor={`fake-${i}`}>{label}</label>
+              <label htmlFor={`${s.url}-${i}`}>{label}</label>
               <div className="field-wrap">
-                <input id={`fake-${i}`} disabled type={secret ? "password" : "text"} />
+                <input id={`${s.url}-${i}`} disabled type={secret ? "password" : "text"} />
                 {secret ? <Eye aria-hidden="true" /> : <Crosshair aria-hidden="true" />}
               </div>
             </div>
