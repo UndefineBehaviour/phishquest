@@ -1,0 +1,158 @@
+[
+  {
+    "type": "EMAIL",
+    "difficulty": 2,
+    "title": "Internship selection fee",
+    "sender": "hr@brightpath-careers.example",
+    "subject": "You are selected: confirm your internship",
+    "url": null,
+    "content": "Dear Candidate, you are selected for our 3-month internship without an interview. Pay a refundable registration fee of Rs 1,499 today to reserve your seat: http://brightpath-careers.example/pay",
+    "phishing": true,
+    "explanation": "Genuine employers do not charge candidates to join.",
+    "redFlags": [
+      {
+        "label": "Payment to get a job",
+        "explanation": "A fee to join, even a refundable one, is a classic job scam."
+      },
+      {
+        "label": "Selected without interview",
+        "explanation": "An offer you did not earn is bait."
+      },
+      {
+        "label": "Same-day deadline",
+        "explanation": "Urgency stops you from checking the company."
+      }
+    ],
+    "pool": "PLAY"
+  },
+  {
+    "type": "EMAIL",
+    "difficulty": 1,
+    "title": "Library due date reminder",
+    "sender": "library@northfieldcollege.example",
+    "subject": "Your book is due on Friday",
+    "url": null,
+    "content": "Hello, the book you borrowed is due this Friday. Please return or renew it at the library desk. No payment or password is needed by email.",
+    "phishing": false,
+    "explanation": "Safe: it comes from the college domain, asks for nothing sensitive and has no link.",
+    "redFlags": [],
+    "pool": "PLAY"
+  },
+  {
+    "type": "SMS",
+    "difficulty": 2,
+    "title": "Traffic challan link",
+    "sender": "+91 90XXX XX451",
+    "subject": null,
+    "url": null,
+    "content": "Traffic e-Challan: Rs 500 is pending on your vehicle. Pay today to avoid court action: http://echallan-pay.example/now",
+    "phishing": true,
+    "explanation": "The message uses fear and an unofficial link to take a payment.",
+    "redFlags": [
+      {
+        "label": "Ordinary mobile number",
+        "explanation": "Official alerts do not usually come from a personal number."
+      },
+      {
+        "label": "Unofficial link",
+        "explanation": "Check challans on the official transport website you open yourself."
+      },
+      {
+        "label": "Threat of court",
+        "explanation": "Pressure is used to rush the payment."
+      }
+    ],
+    "pool": "PLAY"
+  },
+  {
+    "type": "SMS",
+    "difficulty": 1,
+    "title": "Recharge confirmation",
+    "sender": "VM-TELCOM",
+    "subject": null,
+    "url": null,
+    "content": "Your recharge of Rs 299 is successful. Validity: 28 days. Check your balance in the official app.",
+    "phishing": false,
+    "explanation": "Safe: it confirms an action, has no link and asks for nothing.",
+    "redFlags": [],
+    "pool": "PLAY"
+  },
+  {
+    "type": "LOGIN_PAGE",
+    "difficulty": 1,
+    "title": "Parcel tracking sign-in",
+    "sender": null,
+    "subject": null,
+    "url": "http://fastpost-track-login.example/verify",
+    "content": "Verify to release your parcel\nEmail address\nEmail password\nCard number\nCard PIN",
+    "phishing": true,
+    "explanation": "A tracking page never needs your email password or card PIN.",
+    "redFlags": [
+      {
+        "label": "Asks for card PIN",
+        "explanation": "No website needs your PIN to deliver a parcel."
+      },
+      {
+        "label": "Asks for email password",
+        "explanation": "That would give the scammer your inbox."
+      },
+      {
+        "label": "No https",
+        "explanation": "The connection is not protected."
+      }
+    ],
+    "pool": "PLAY"
+  },
+  {
+    "type": "LOGIN_PAGE",
+    "difficulty": 2,
+    "title": "Library account sign-in",
+    "sender": null,
+    "subject": null,
+    "url": "https://library.northfieldcollege.example/signin",
+    "content": "Northfield College Library\nStudent ID\nPassword",
+    "phishing": false,
+    "explanation": "Safe: https, the college's own domain and only the usual sign-in fields.",
+    "redFlags": [],
+    "pool": "PLAY"
+  },
+  {
+    "type": "CHAT",
+    "difficulty": 1,
+    "title": "Professor asks for gift cards",
+    "sender": "Prof. Mehta (new number)",
+    "subject": null,
+    "url": null,
+    "content": "Them: Hi, this is Prof. Mehta on my new number.\nThem: I am in a meeting and need 3 gift cards of Rs 2,000 urgently.\nThem: Send me the codes. I will repay you today. Do not call.",
+    "phishing": true,
+    "explanation": "Someone is impersonating a person you trust to get money quickly.",
+    "redFlags": [
+      {
+        "label": "Unknown new number",
+        "explanation": "Confirm on the number you already have."
+      },
+      {
+        "label": "Gift card codes",
+        "explanation": "Codes work like cash and cannot be recovered."
+      },
+      {
+        "label": "Do not call",
+        "explanation": "They want to stop you checking who they are."
+      }
+    ],
+    "pool": "PLAY"
+  },
+  {
+    "type": "CHAT",
+    "difficulty": 2,
+    "title": "Splitting a canteen bill",
+    "sender": "Neha (classmate)",
+    "subject": null,
+    "url": null,
+    "content": "Them: Lunch came to Rs 240, so Rs 120 each.\nYou: Sure, I'll give you cash after class.\nThem: Cash is fine, no hurry.",
+    "phishing": false,
+    "explanation": "Safe: a known classmate, a shared expense you know about and no pressure, link or code.",
+    "redFlags": [],
+    "pool": "PLAY"
+  }
+]
