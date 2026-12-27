@@ -1,88 +1,122 @@
 # 🛡️ PhishQuest – Cybersecurity Awareness Game with Instructor Analytics
 
-![Status](https://img.shields.io/badge/Status-In%20Development-yellow)
 ![Java](https://img.shields.io/badge/Java-17%2B-orange?logo=openjdk)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-REST%20API-6DB33F?logo=springboot)
-![React](https://img.shields.io/badge/React-18-61DAFB?logo=react)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4-6DB33F?logo=springboot)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react)
 ![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?logo=mysql)
 
-**PhishQuest** is an interactive, web-based cybersecurity awareness game designed to help users recognize and defend against real-world phishing and social engineering attacks—including phishing emails, fake login pages, SMS/UPI scams, and deceptive messaging chats. 
+PhishQuest is a web game that teaches people to recognise phishing and social engineering through realistic, fictional emails, login pages, SMS/UPI messages and chats.
 
-Developed as an **F.Y. M.C.A. (Academic Year 2026–2027)** project under the guidance of **Prof. Ifrah Kampoo**.
+Developed as an F.Y. M.C.A. project (2026–2027) under the guidance of Prof. Ifrah Kampoo.
 
----
+## Features
 
-## 🎯 Problem & Motivation
+**For players**
+- Four scenario types with a phishing-or-safe decision, scoring and red-flag explanations
+- Three difficulty levels that adapt to recent accuracy, with more cases from weak categories
+- Email investigation: sender address, real link targets, attachments and headers
+- Spot the Fake: compare two look-alike sign-in pages
+- Incident Response: choose what to do after something has gone wrong
+- Threat Files, ranks, badges, leaderboard, and light and dark themes
+- Pre-test and post-test, taken after giving consent
 
-Technical defenses like spam filters and firewalls cannot stop attacks that trick people into clicking malicious links, sharing OTPs, or approving fraudulent UPI requests. Traditional security awareness material is often passive, generic, and provides trainers with no insight into where users actually struggle.
+**For the instructor**
+- Class accuracy by category, most-missed scenarios and CSV export
+- Add, edit, retire and restore game scenarios
+- Test results listed by random participant code instead of username
 
-**PhishQuest** solves this through **active, game-based learning**:
-* Players practice identifying warning signs inside realistic mock interfaces.
-* A rule-based **adaptive difficulty engine** tailors scenarios to each player's weak areas.
-* Immediate post-decision feedback highlights the exact **red flags**.
-* An **instructor analytics dashboard** tracks class-wide performance and measures real learning gains via pre-test and post-test assessments.
+Spot the Fake and Incident Response are practice modes. Their scores are not saved.
 
----
+## Security
 
-## ✨ Planned Features & Modules
+- Role-based access, hashed passwords and CSRF protection
+- Login locks for 15 minutes after 5 wrong passwords
+- Each issued case can be answered once
 
-1. **Authentication & Role Management:** Separate role-based access for **Players** and **Instructors** with personal progress tracking.
-2. **Realistic Simulation Interfaces:** Interactive mock UIs for email inboxes, browser address bars & login pages, SMS threads, and messaging chats.
-3. **Database-Driven Scenario Engine:** Stores 24+ locally relevant scenarios across four threat categories, allowing instructors to add, edit, or retire scenarios without code changes.
-4. **Adaptive Difficulty & Scoring:** Three difficulty tiers that dynamically adjust based on recent player accuracy, paired with a scoring system and leaderboard.
-5. **Actionable Red-Flag Feedback:** Detailed explanations after every choice showing what indicators were missed or spotted.
-6. **Instructor Analytics & Reporting:** Dashboard highlighting class accuracy by threat category, most-missed scenarios, and CSV data export.
-7. **Pre-Test & Post-Test Evaluation:** Built-in assessment modes to measure awareness improvement before and after gameplay.
-
----
-
-## 🛠️ Tech Stack
+## Tech stack
 
 | Layer | Technology |
 | :--- | :--- |
-| **Frontend** | React 18, React Router, JavaScript (ES6+), HTML5/CSS3 |
-| **Backend** | Java 17+, Spring Boot (REST API), JDBC / Spring Data JPA |
-| **Database** | MySQL 8 |
-| **Tools & Testing** | Git & GitHub, Postman, VS Code / IntelliJ IDEA |
-| **Deployment** | Free-tier Cloud Hosting (HTTPS) |
+| Frontend | React 19, React Router, Vite |
+| Backend | Java 17, Spring Boot, Spring Security, Spring Data JPA |
+| Database | MySQL 8 |
 
----
+## Run locally
 
-## 🏗️ System Architecture
+You need Java 17+, Node.js 22.12+ and MySQL 8.
 
-```text
-┌─────────────────────────────────────────────────────────────┐
-│                    React 18 Frontend                        │
-│   (Mock Threat Simulators, Player Portal, Admin Dashboard)  │
-└──────────────────────────────┬──────────────────────────────┘
-                               │ JSON over HTTPS (REST API)
-┌──────────────────────────────▼──────────────────────────────┐
-│                 Spring Boot Backend (Java 17)               │
-│  • Auth & RBAC       • Adaptive Scenario Engine             │
-│  • Scoring & Red-Flag Logic  • Pre/Post-Test & Analytics    │
-└──────────────────────────────┬──────────────────────────────┘
-                               │ JDBC / JPA
-┌──────────────────────────────▼──────────────────────────────┐
-│                      MySQL 8 Database                       │
-│   (Users, Scenarios, Session Logs, Assessment Results)      │
-└─────────────────────────────────────────────────────────────┘
+Backend (PowerShell):
+
+```powershell
+cd backend
+$env:DB_PASSWORD = 'your-mysql-password'
+$env:INSTRUCTOR_PASSWORD = 'choose-a-strong-password'   # creates the "instructor" account
+.\mvnw spring-boot:run
 ```
 
----
+Frontend, in a second terminal:
 
-## 🗺️ Development Roadmap
+```powershell
+cd frontend
+npm install
+npm run dev
+```
 
-- [x] Problem identification & awareness gap survey design
-- [x] System architecture & database schema design
-- [ ] Spring Boot REST API & MySQL integration
-- [ ] Role-based authentication (Player & Instructor)
-- [ ] Mock simulation UIs (Email, Login Page, SMS/UPI, Chat)
-- [ ] Adaptive difficulty engine & red-flag feedback system
-- [ ] Instructor analytics dashboard & CSV export
-- [ ] Cloud deployment (HTTPS) & Pre-Test / Post-Test evaluation study
+Open http://localhost:5173.
 
----
+### Load the scenarios
 
-## 📌 Note on Scope
+Six cases are built in. Log in as `instructor`, open the browser console (F12) and run this once for each JSON file in `data/`:
 
-All threat scenarios, brands, links, and messages inside PhishQuest use strictly fictional organizations and sample data for educational simulation purposes. No real phishing emails or messages are sent.
+```js
+const f = document.createElement('input');
+f.type = 'file';
+f.onchange = async () => {
+  const r = await fetch('/api/instructor/scenarios/import', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: await f.files[0].text(),
+  });
+  console.log(r.status, await r.text());
+};
+f.click();
+```
+
+### Run as a single JAR
+
+```powershell
+cd frontend
+npm run build -- --outDir ../backend/src/main/resources/static --emptyOutDir
+cd ../backend
+.\mvnw package
+java -jar target/backend-0.0.1-SNAPSHOT.jar
+```
+
+Open http://localhost:8080.
+
+### Environment variables
+
+| Name | Purpose |
+| :--- | :--- |
+| `DB_URL`, `DB_USER`, `DB_PASSWORD` | Database connection (URL and user default to local MySQL) |
+| `INSTRUCTOR_PASSWORD` | Creates the instructor account at startup |
+| `COOKIE_SECURE` | Set to `true` on HTTPS |
+| `PORT` | Server port, default 8080 |
+
+## Tests
+
+```powershell
+cd backend
+.\mvnw test   # needs MySQL running and DB_PASSWORD set
+```
+
+## Status
+
+- [x] Game, adaptive engine, instructor tools, pre/post-test and practice modes
+- [ ] HTTPS deployment
+- [ ] Awareness survey results
+- [ ] Pre-test/post-test study with volunteers
+
+## Note on scope
+
+All organisations, links and messages in PhishQuest are fictional. No real emails or messages are sent.
