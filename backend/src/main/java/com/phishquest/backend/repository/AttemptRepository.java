@@ -11,6 +11,7 @@ import java.util.List;
 
 public interface AttemptRepository extends JpaRepository<Attempt, Long> {
 
+    boolean existsByUserUsernameAndScenarioId(String username, Long scenarioId);
     long countByUserUsername(String username);
 
     long countByUserUsernameAndCorrectTrue(String username);

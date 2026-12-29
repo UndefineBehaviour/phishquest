@@ -9,6 +9,7 @@ import java.util.List;
 
 public interface AssessmentAnswerRepository extends JpaRepository<AssessmentAnswer, Long> {
 
+    void deleteByUserUsername(String username);
     long countByUserUsernameAndTestType(String username, String testType);
 
     long countByUserUsernameAndTestTypeAndCorrectTrue(String username, String testType);

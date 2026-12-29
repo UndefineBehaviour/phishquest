@@ -36,6 +36,11 @@ public class AuthController {
             return ResponseEntity.badRequest()
                     .body(Map.of("error", "Password must be at least 8 characters"));
         }
+
+        if (password.getBytes(java.nio.charset.StandardCharsets.UTF_8).length > 72) {
+            return ResponseEntity.badRequest().body(Map.of("error", "Password is too long"));
+        }
+
         if (users.existsByUsername(username)) {
             return ResponseEntity.status(409).body(Map.of("error", "Username already taken"));
         }

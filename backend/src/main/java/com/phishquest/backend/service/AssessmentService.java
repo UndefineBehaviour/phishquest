@@ -7,6 +7,7 @@ import com.phishquest.backend.model.AppUser;
 import com.phishquest.backend.model.AssessmentAnswer;
 import com.phishquest.backend.model.Scenario;
 import com.phishquest.backend.repository.AssessmentAnswerRepository;
+import com.phishquest.backend.repository.AttemptRepository;
 import com.phishquest.backend.repository.ScenarioRepository;
 import com.phishquest.backend.repository.UserRepository;
 import org.springframework.stereotype.Service;
@@ -22,11 +23,13 @@ public class AssessmentService {
     private final ScenarioRepository scenarios;
     private final AssessmentAnswerRepository answers;
     private final UserRepository users;
+    private final AttemptRepository attempts;
 
-    public AssessmentService(ScenarioRepository scenarios, AssessmentAnswerRepository answers, UserRepository users) {
+    public AssessmentService(ScenarioRepository scenarios, AssessmentAnswerRepository answers, UserRepository users, AttemptRepository attempts) {
         this.scenarios = scenarios;
         this.answers = answers;
         this.users = users;
+        this.attempts = attempts;
     }
 
     @Transactional(readOnly = true)
@@ -66,16 +69,24 @@ public class AssessmentService {
     public void consent(String username) {
         users.findByUsername(username).orElseThrow().consent();
     }
+    
+    @Transactional
+    public void withdraw(String username) {
+        answers.deleteByUserUsername(username);
+        users.findByUsername(username).orElseThrow().withdraw();
+    }
 
     private void requireUnlocked(String username, String type) {
         if (users.findByUsername(username).orElseThrow().getParticipantCode() == null) {
             throw new IllegalStateException("Consent required");
         }
+        
         if (type.equals("POST") && !status(username, "PRE").done()) {
             throw new IllegalStateException("Take the pre-test first");
         }
-        if (users.findByUsername(username).orElseThrow().getParticipantCode() == null) {
-            throw new IllegalStateException("Consent required");
+        
+        if (type.equals("POST") && attempts.answeredScenarioIds(username).stream().distinct().count() < 10) {
+            throw new IllegalStateException("Play at least 10 different game cases before the post-test");
         }
     }
 }

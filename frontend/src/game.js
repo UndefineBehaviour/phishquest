@@ -9,7 +9,7 @@ export const RANKS = [
   { name: "Analyst", min: 150 },
   { name: "Senior Analyst", min: 300 },
   { name: "Threat Hunter", min: 500 },
-  { name: "Cyber Sentinel", min: 800 },
+  { name: "Cyber Sentinel", min: 600 },
 ];
 
 export function rankFor(points) {

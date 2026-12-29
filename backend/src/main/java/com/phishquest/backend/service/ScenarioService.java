@@ -88,7 +88,8 @@ public class ScenarioService {
                 .filter(s -> (s.getPool() == null || "PLAY".equals(s.getPool())) && !s.isRetired())
                 .map(s -> {
             boolean correct = s.isPhishing() == req.phishing();
-            int points = correct ? 10 * s.getDifficulty() : 0;
+            boolean first = !attempts.existsByUserUsernameAndScenarioId(username, s.getId());
+            int points = correct && first ? 10 * s.getDifficulty() : 0;
 
             AppUser user = users.findByUsername(username).orElseThrow();
             attempts.save(new Attempt(user, s, correct, points));
@@ -161,6 +162,10 @@ public class ScenarioService {
         if (i.phishing() && (i.redFlags() == null || i.redFlags().isEmpty())) return name + ": a phishing scenario needs red flags";
         if (over(i.sender(), 120) || over(i.subject(), 200) || over(i.url(), 300)) return name + ": sender, subject or url is too long";
         if (i.pool() != null && !Set.of("PLAY", "PRE", "POST").contains(i.pool())) return name + ": pool must be PLAY, PRE or POST";
+                if (blank(i.explanation())) return name + ": explanation is required";
+        if (i.redFlags() != null && i.redFlags().stream().anyMatch(f -> blank(f.label()) || blank(f.explanation()))){
+            return name + ": every red flag needs a label and an explanation";
+        }
         return null;
     }
 

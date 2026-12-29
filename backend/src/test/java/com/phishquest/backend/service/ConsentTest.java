@@ -17,7 +17,7 @@ class ConsentTest {
         AppUser user = mock(AppUser.class); // no participant code
         when(users.findByUsername("asha")).thenReturn(Optional.of(user));
         AssessmentService service = new AssessmentService(
-                mock(ScenarioRepository.class), mock(AssessmentAnswerRepository.class), users);
+                mock(ScenarioRepository.class), mock(AssessmentAnswerRepository.class), users, mock(AttemptRepository.class));
 
         assertThrows(IllegalStateException.class, () -> service.next("asha", "PRE"));
     }

@@ -52,4 +52,9 @@ public class AppUser {
         participantCode = "P-" + java.util.UUID.randomUUID().toString().substring(0, 6).toUpperCase();
         consentedAt = LocalDateTime.now();
     }
+
+    public void withdraw() {
+        participantCode = null;
+        consentedAt = null;
+    }
 }

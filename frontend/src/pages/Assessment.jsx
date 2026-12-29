@@ -77,6 +77,16 @@ export default function Assessment() {
         error && <p className="error" role="alert">{error}</p>
       )}
 
+      {status && !error && (
+        <button className="btn btn-ghost btn-sm" onClick={() => {
+          if (window.confirm("Withdraw from the study? Your test answers will be deleted.")) {
+            fetch("/api/assessment/consent", { method: "DELETE" }).then(refresh);
+          }
+        }}>
+          Withdraw from study
+        </button>
+      )}
+
       {status && !scenario && !error && (
         <Panel title="Test complete" icon={Crosshair}>
           <p className="score-big">
