@@ -234,3 +234,7 @@ a { color: var(--accent); text-underline-offset: 0.2em; }
 .actions { list-style: none; padding: 0; }
 .actions li { margin-bottom: var(--s-3); }
 .actions label { display: flex; gap: var(--s-3); align-items: center; cursor: pointer; }
+
+/* Light mode chart: make correct and missed easy to tell apart */
+:root[data-mode="light"][data-theme] :is(.bar-right, .key-right) { background: #1d7a4b; }
+:root[data-mode="light"][data-theme] :is(.bar-missed, .key-missed) { background: #e8a33a; }
